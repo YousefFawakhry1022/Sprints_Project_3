@@ -10,7 +10,7 @@
     "SmtpServer": "smtp.gmail.com",
     "SmtpPort": 587,
     "EmailCredentialAsset": "HotelInvoices_Email",
-    "OrchestratorFolder": "Shared",
+    "OrchestratorFolder": "sprints_Project_3",
     "UseTodayIfCheckInPassed": true
   },
   "Constants": {
