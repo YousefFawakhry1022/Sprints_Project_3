@@ -1,6 +1,6 @@
 {
   "Settings": {
-    "logF_BusinessProcessName": "Framework"
+    "logF_BusinessProcessName": "Framework",
   },
   "Constants": {
     "MaxRetryNumber": 0,

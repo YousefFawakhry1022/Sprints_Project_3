@@ -1,6 +1,17 @@
 {
   "Settings": {
-    "logF_BusinessProcessName": "Framework"
+    "logF_BusinessProcessName": "HotelInvoices_Performer",
+    "BookingUrl": "https://www.booking.com/index.en-gb.html?selected_currency=EGP",
+    "InvoiceUrl": "https://wise.com/us/invoice-generator/",
+    "OutputFolder": "Output",
+    "RequestFolderPrefix": "Request No ",
+    "HotelsFileName": "RecommendedHotels.xlsx",
+    "InvoiceFileName": "Invoice.pdf",
+    "SmtpServer": "smtp.gmail.com",
+    "SmtpPort": 587,
+    "EmailCredentialAsset": "HotelInvoices_Email",
+    "OrchestratorFolder": "sprints_Project_3",
+    "UseTodayIfCheckInPassed": true
   },
   "Constants": {
     "MaxRetryNumber": 0,
