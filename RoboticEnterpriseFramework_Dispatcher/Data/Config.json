@@ -1,6 +1,11 @@
 {
   "Settings": {
     "logF_BusinessProcessName": "Framework",
+    "OrchestratorFolderName" : "Sprints_Project_3",
+    "OrchestratorQueueName" : "Reservations",
+    "OrchestratorAssetName" : "Credentials",
+    "SMTPServer" : "smtp.gmail.com",
+    "SMTP_PortNumber" : 587
   },
   "Constants": {
     "MaxRetryNumber": 0,
