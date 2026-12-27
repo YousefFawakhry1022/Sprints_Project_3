@@ -5,6 +5,7 @@
     "InvoiceUrl": "https://wise.com/us/invoice-generator/",
     "OutputFolder": "Output",
     "RequestFolderPrefix": "Request No ",
+    "HotelsInfoFilePath": "Data//Output//HotelsInfo.xlsx",
     "HotelsFileName": "RecommendedHotels.xlsx",
     "InvoiceFileName": "Invoice.pdf",
     "SmtpServer": "smtp.gmail.com",
