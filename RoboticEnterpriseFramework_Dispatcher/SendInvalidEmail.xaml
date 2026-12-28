@@ -128,13 +128,14 @@
       <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="SendInvalidEmail" sap:VirtualizedContainerService.HintSize="1297,519.6566666666666" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="SendInvalidEmail" sap:VirtualizedContainerService.HintSize="1291,643" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:SendMail Bcc="{x:Null}" Body="{x:Null}" Cc="{x:Null}" ContinueOnError="{x:Null}" From="{x:Null}" MailMessage="{x:Null}" Name="{x:Null}" Password="{x:Null}" ReplyTo="{x:Null}" ResourceAttachmentList="{x:Null}" ResourceAttachments="{x:Null}" Result="{x:Null}" Subject="{x:Null}" TimeoutMS="{x:Null}" UseOAuth="{x:Null}" Action="Forward" AttachmentInputMode="Existing" ConnectionMode="LegacyConfiguration" CreatedAfterSolutionSupport="True" DisplayName="Send Email with Invalid Request" Email="[in_Email]" EnableSSL="True" sap:VirtualizedContainerService.HintSize="450,275" sap2010:WorkflowViewState.IdRef="SendMail_1" IgnoreCRL="False" IsBodyHtml="False" Port="[in_portNumber]" SecureConnection="Auto" SecurePassword="[in_Password]" Server="[in_Server]" To="[in_InvalidRequest(&quot;Email&quot;).ToString]" UseISConnection="False" UseRichTextEditor="True">
+    <ui:LogMessage DisplayName="Start Sending Email" sap:VirtualizedContainerService.HintSize="450,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[$&quot;Started Sending Email with Invalid Request {in_InvalidRequest(&quot;Request ID&quot;)}&quot;]" />
+    <ui:SendMail Bcc="{x:Null}" Cc="{x:Null}" ContinueOnError="{x:Null}" From="{x:Null}" MailMessage="{x:Null}" Name="{x:Null}" Password="{x:Null}" ReplyTo="{x:Null}" ResourceAttachmentList="{x:Null}" ResourceAttachments="{x:Null}" Result="{x:Null}" TimeoutMS="{x:Null}" UseOAuth="{x:Null}" Action="Forward" AttachmentInputMode="Existing" Body="[String.Join(&quot; | &quot;,in_InvalidRequest.ItemArray)]" ConnectionMode="LegacyConfiguration" CreatedAfterSolutionSupport="True" DisplayName="Send Email with Invalid Request" Email="[in_Email]" EnableSSL="True" sap:VirtualizedContainerService.HintSize="450,279" sap2010:WorkflowViewState.IdRef="SendMail_1" IgnoreCRL="False" IsBodyHtml="False" Port="[in_portNumber]" SecureConnection="Auto" SecurePassword="[in_Password]" Server="[in_Server]" Subject="[$&quot;Invalid Request {in_InvalidRequest(&quot;Request ID&quot;)}&quot;]" To="[in_InvalidRequest(&quot;Email&quot;).ToString]" UseISConnection="False" UseRichTextEditor="True">
       <ui:SendMail.AttachmentsBackup>
         <usau:BackupSlot x:TypeArguments="umame:AttachmentInputMode" StoredValue="Existing">
           <usau:BackupSlot.BackupValues>
@@ -155,5 +156,6 @@
         <scg:List x:TypeArguments="InArgument(x:String)" Capacity="0" />
       </ui:SendMail.Files>
     </ui:SendMail>
+    <ui:LogMessage DisplayName="Successfully SentEmail" sap:VirtualizedContainerService.HintSize="450,166" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[$&quot;Sucessfuly Sent an Email with Invalid Request {in_InvalidRequest(&quot;Request ID&quot;)}&quot;]" />
   </Sequence>
 </Activity>
