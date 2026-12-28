@@ -12,7 +12,7 @@
     "SmtpPort": 587,
     "EmailCredentialAsset": "HotelInvoices_Email",
     "OrchestratorFolder": "sprints_Project_3",
-    "UseTodayIfCheckInPassed": true
+    "OrchestratorQueue": "Reservations"
   },
   "Constants": {
     "MaxRetryNumber": 0,
