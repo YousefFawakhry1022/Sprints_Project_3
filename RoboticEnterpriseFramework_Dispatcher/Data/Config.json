@@ -5,7 +5,8 @@
     "OrchestratorQueueName" : "Reservations",
     "OrchestratorAssetName" : "Credentials",
     "SMTPServer" : "smtp.gmail.com",
-    "SMTP_PortNumber" : 587
+    "SMTP_PortNumber" : 587,
+    "InputFilePath" : "Data\\Input\\TravellersRequests.xlsx"
   },
   "Constants": {
     "MaxRetryNumber": 0,
