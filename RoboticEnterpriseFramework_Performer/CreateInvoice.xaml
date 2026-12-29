@@ -141,20 +141,20 @@
       <AssemblyReference>System.Data.SqlClient</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="CreateInvoice" sap:VirtualizedContainerService.HintSize="1291,3136" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="CreateInvoice" sap:VirtualizedContainerService.HintSize="590,3535.2" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:LogMessage DisplayName="Start of Creating Invoice" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[$&quot;Started Creating an Invoice for Request {in_TransactionItem.SpecificContent(&quot;Request ID&quot;)}&quot;]" />
-    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Go to Wise Website Window" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="488,2772" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" ScopeGuid="dd57f97b-0510-45bf-a913-0e56b145c738" Version="V2">
+    <ui:LogMessage DisplayName="Start of Creating Invoice" sap:VirtualizedContainerService.HintSize="487.2,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[$&quot;Started Creating an Invoice for Request {in_TransactionItem.SpecificContent(&quot;Request ID&quot;)}&quot;]" />
+    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Go to Wise Website Window" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="487.2,3172" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" ScopeGuid="dd57f97b-0510-45bf-a913-0e56b145c738" Version="V2">
       <uix:NApplicationCard.Body>
         <ActivityAction x:TypeArguments="x:Object">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="486,2568" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="485.6,2968.8" sap2010:WorkflowViewState.IdRef="Sequence_2">
             <Sequence.Variables>
               <Variable x:TypeArguments="upr:ILocalResource" Name="downloaded_PDF" />
             </Sequence.Variables>
@@ -188,7 +188,7 @@
               <uix:NTypeInto.Target>
                 <uix:TargetAnchorable BrowserURL="wise.com/us/invoice-generator" ContentHash="L1Zpuo_SbUi6whjgeIu5cA" DesignTimeRectangle="724, 645, 225, 48" ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='purchase-order' tag='INPUT' /&gt;" FuzzySelectorArgument="&lt;webctrl id='purchase-order' tag='INPUT' type='text' class='form-control' aaname='Purchase order' matching:id='fuzzy' fuzzylevel:id='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="ae5572dd-8130-4057-8fd2-d875b5f72ed7" InformativeScreenshot="6ef635d8ad5c0c186a6411e252d08fa4.jpg" IsResponsive="True" Reference="fjhNRIC8ZkqXQlvvGbQHvA/RgWSRrs_T0ynEyxBhnOlQA" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Free Invoice Generator | How to Create an Invoice Online - Wise' /&gt;" SearchSteps="Selector" Version="V7" WaitForReadyArgument="Interactive">
                   <uix:TargetAnchorable.Anchors>
-                    <scg:List x:TypeArguments="uix:ITarget" Capacity="4">
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
                       <uix:Target DesignTimeRectangle="724, 615, 102, 22" ElementType="Text" FullSelectorArgument="&lt;webctrl tag='LABEL' innertext='Purchase order' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='Purchase order' tag='LABEL' type='' class='control-label' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' check:innerText='Purchase order' /&gt;" Guid="9418b33a-89cb-47b9-964c-d0190512f8ca" SearchSteps="Selector" />
                     </scg:List>
                   </uix:TargetAnchorable.Anchors>
@@ -226,11 +226,11 @@
                 </uix:VerifyExecutionTypeIntoOptions>
               </uix:NTypeInto.VerifyOptions>
             </uix:NTypeInto>
-            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'Bill to'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="452,246" sap2010:WorkflowViewState.IdRef="NTypeInto_5" InteractionMode="SameAsCard" ScopeIdentifier="dd57f97b-0510-45bf-a913-0e56b145c738" Text="[$&quot;{in_TransactionItem.SpecificContent(&quot;First Name&quot;)} {in_TransactionItem.SpecificContent(&quot;Last Name&quot;)}&quot;]" Version="V5">
+            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'Bill to'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="452,245.6" sap2010:WorkflowViewState.IdRef="NTypeInto_5" InteractionMode="SameAsCard" ScopeIdentifier="dd57f97b-0510-45bf-a913-0e56b145c738" Text="[$&quot;{in_TransactionItem.SpecificContent(&quot;First Name&quot;)} {in_TransactionItem.SpecificContent(&quot;Last Name&quot;)}&quot;]" Version="V5">
               <uix:NTypeInto.Target>
                 <uix:TargetAnchorable BrowserURL="wise.com/us/invoice-generator" ContentHash="U_yLUGIDXkyga9JV-8rDDg" DesignTimeRectangle="973, 784, 474, 116" ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='client-details' tag='TEXTAREA' /&gt;" FuzzySelectorArgument="&lt;webctrl id='client-details' tag='TEXTAREA' type='' class='form-control medium-textarea' aaname='Bill to' matching:id='fuzzy' fuzzylevel:id='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="14c4542d-bcc9-4c12-9af4-d42236fc0b72" InformativeScreenshot="7114c17b118bb942b7f092f4bd48358c.jpg" IsResponsive="True" Reference="fjhNRIC8ZkqXQlvvGbQHvA/uYiWWqBWPEWlEnhQCRBuRA" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Free Invoice Generator | How to Create an Invoice Online - Wise' /&gt;" SearchSteps="Selector" Version="V7" WaitForReadyArgument="Interactive">
                   <uix:TargetAnchorable.Anchors>
-                    <scg:List x:TypeArguments="uix:ITarget" Capacity="4">
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
                       <uix:Target DesignTimeRectangle="973, 755, 36, 21" ElementType="Text" FullSelectorArgument="&lt;webctrl tag='LABEL' innertext='Bill to' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='Bill to' class='control-label' tag='LABEL' type='' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' check:innerText='Bill to' /&gt;" Guid="fa1b87c4-5ace-48ba-8814-b715abdf908e" SearchSteps="Selector" />
                     </scg:List>
                   </uix:TargetAnchorable.Anchors>
@@ -247,8 +247,25 @@
                 </uix:VerifyExecutionTypeIntoOptions>
               </uix:NTypeInto.VerifyOptions>
             </uix:NTypeInto>
-            <uix:NMouseScroll KeyModifiers="{x:Null}" Direction="Down" DisplayName="Scroll Down" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="452,226" sap2010:WorkflowViewState.IdRef="NMouseScroll_1" InteractionMode="HardwareEvents" MovementUnits="7" ScopeIdentifier="dd57f97b-0510-45bf-a913-0e56b145c738" Version="V5" />
-            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'Item description'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="452,246" sap2010:WorkflowViewState.IdRef="NTypeInto_7" InteractionMode="SameAsCard" ScopeIdentifier="dd57f97b-0510-45bf-a913-0e56b145c738" Text="[$&quot;Hotel Reservation :&#xD;&#xA;- Hotel Name: {in_SelectedHotel(&quot;Name&quot;)}&#xD;&#xA;- Check-in Date: {in_TransactionItem.SpecificContent(&quot;Check-in&quot;)}&#xD;&#xA;- Check-out Date:  {in_TransactionItem.SpecificContent(&quot;Check-out&quot;)}&#xD;&#xA;- No. of Rooms: {in_TransactionItem.SpecificContent(&quot;No. of Rooms&quot;)}&quot;]" Version="V5">
+            <uix:NMouseScroll KeyModifiers="{x:Null}" Direction="Down" DisplayName="Scroll Down" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="452,314.4" sap2010:WorkflowViewState.IdRef="NMouseScroll_1" InteractionMode="HardwareEvents" MovementUnits="1" ScopeIdentifier="dd57f97b-0510-45bf-a913-0e56b145c738" Version="V5">
+              <uix:NMouseScroll.SearchedElement>
+                <uix:SearchedElement>
+                  <uix:SearchedElement.InUiElement>
+                    <InArgument x:TypeArguments="ui:UiElement" />
+                  </uix:SearchedElement.InUiElement>
+                  <uix:SearchedElement.OutUiElement>
+                    <OutArgument x:TypeArguments="ui:UiElement" />
+                  </uix:SearchedElement.OutUiElement>
+                  <uix:SearchedElement.Target>
+                    <uix:TargetAnchorable BrowserURL="wise.com/us/invoice-generator" ContentHash="dqKSVe-SJEaEpvzegtJSow" DesignTimeRectangle="352, 243, 477, 96" ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl class='invoice-generator__item-desc' parentid='invoice-generator' tag='DIV' /&gt;" Guid="b07e522c-b469-4976-8ece-0a2e59e7187b" InformativeScreenshot="e73070c62acec3a368242451ceadb431.jpg" Reference="3wka0oGZ8EWldI1E64Kjcw/Y-wfcemDBEObLTMjjydD9w" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Free Invoice Generator | How to Create an Invoice Online - Wise' /&gt;" SearchSteps="Selector" Version="V7" WaitForReadyArgument="Interactive" />
+                  </uix:SearchedElement.Target>
+                  <uix:SearchedElement.Timeout>
+                    <InArgument x:TypeArguments="x:Double" />
+                  </uix:SearchedElement.Timeout>
+                </uix:SearchedElement>
+              </uix:NMouseScroll.SearchedElement>
+            </uix:NMouseScroll>
+            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'Item description'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="452,245.6" sap2010:WorkflowViewState.IdRef="NTypeInto_7" InteractionMode="SameAsCard" ScopeIdentifier="dd57f97b-0510-45bf-a913-0e56b145c738" Text="[$&quot;Hotel Reservation :&#xD;&#xA;- Hotel Name: {in_SelectedHotel(&quot;Name&quot;)}&#xD;&#xA;- Check-in Date: {in_TransactionItem.SpecificContent(&quot;Check-in&quot;)}&#xD;&#xA;- Check-out Date:  {in_TransactionItem.SpecificContent(&quot;Check-out&quot;)}&#xD;&#xA;- No. of Rooms: {in_TransactionItem.SpecificContent(&quot;No of Rooms&quot;)}&quot;]" Version="V5">
               <uix:NTypeInto.Target>
                 <uix:TargetAnchorable BrowserURL="wise.com/us/invoice-generator" ContentHash="WK8qrJMAyUWb8IQ19bFgPg" DesignTimeRectangle="475, 313, 382, 48" ElementType="InputBox" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl id='desc-item-1798552387198' tag='INPUT' type='text' class='form-control' aaname='Item description' matching:id='fuzzy' fuzzylevel:id='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="a3591d07-10bb-4f97-806b-8609396cc506" InformativeScreenshot="cd166fb001b297a10d6634b45d530da4.jpg" IsResponsive="True" Reference="fjhNRIC8ZkqXQlvvGbQHvA/OhfdN0ygh0C1oFx4uMPEpw" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Free Invoice Generator | How to Create an Invoice Online - Wise' /&gt;" SearchSteps="FuzzySelector" Version="V7" WaitForReadyArgument="Interactive">
                   <uix:TargetAnchorable.Anchors>
@@ -258,18 +275,8 @@
                   </uix:TargetAnchorable.Anchors>
                 </uix:TargetAnchorable>
               </uix:NTypeInto.Target>
-              <uix:NTypeInto.VerifyOptions>
-                <uix:VerifyExecutionTypeIntoOptions Mode="Appears">
-                  <uix:VerifyExecutionTypeIntoOptions.Retry>
-                    <InArgument x:TypeArguments="x:Boolean" />
-                  </uix:VerifyExecutionTypeIntoOptions.Retry>
-                  <uix:VerifyExecutionTypeIntoOptions.Timeout>
-                    <InArgument x:TypeArguments="x:Double" />
-                  </uix:VerifyExecutionTypeIntoOptions.Timeout>
-                </uix:VerifyExecutionTypeIntoOptions>
-              </uix:NTypeInto.VerifyOptions>
             </uix:NTypeInto>
-            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'Unit cost'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="452,246" sap2010:WorkflowViewState.IdRef="NTypeInto_8" InteractionMode="SameAsCard" ScopeIdentifier="dd57f97b-0510-45bf-a913-0e56b145c738" Text="[in_SelectedHotel(&quot;Price&quot;).ToString]" Version="V5">
+            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'Unit cost'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="452,245.6" sap2010:WorkflowViewState.IdRef="NTypeInto_8" InteractionMode="SameAsCard" ScopeIdentifier="dd57f97b-0510-45bf-a913-0e56b145c738" Text="[in_SelectedHotel(&quot;Price&quot;).ToString]" Version="V5">
               <uix:NTypeInto.Target>
                 <uix:TargetAnchorable BrowserURL="wise.com/us/invoice-generator" ContentHash="Cx5EpXxKxUyhBdqLmCzj_Q" DesignTimeRectangle="873, 348, 127, 48" ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='INPUT' aaname='Unit cost' type='text' /&gt;" FuzzySelectorArgument="&lt;webctrl id='rate-item-1798552387198' tag='INPUT' type='text' class='form-control' aaname='Unit cost' matching:id='fuzzy' fuzzylevel:id='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="4b46084b-0abf-4948-9546-2f3de0d48425" InformativeScreenshot="bb6ac08ecf8130f40f3fdb35a901c55e.jpg" IsResponsive="True" Reference="fjhNRIC8ZkqXQlvvGbQHvA/NX9X4h9cj0-NtxmH0Ag6HA" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Free Invoice Generator | How to Create an Invoice Online - Wise' /&gt;" SearchSteps="Selector" Version="V7" WaitForReadyArgument="Interactive">
                   <uix:TargetAnchorable.Anchors>
@@ -290,11 +297,11 @@
                 </uix:VerifyExecutionTypeIntoOptions>
               </uix:NTypeInto.VerifyOptions>
             </uix:NTypeInto>
-            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'Quantity'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="452,246" sap2010:WorkflowViewState.IdRef="NTypeInto_9" InteractionMode="SameAsCard" ScopeIdentifier="dd57f97b-0510-45bf-a913-0e56b145c738" Text="1" Version="V5">
+            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'Quantity'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="452,245.6" sap2010:WorkflowViewState.IdRef="NTypeInto_9" InteractionMode="SameAsCard" ScopeIdentifier="dd57f97b-0510-45bf-a913-0e56b145c738" Text="1" Version="V5">
               <uix:NTypeInto.Target>
                 <uix:TargetAnchorable BrowserURL="wise.com/us/invoice-generator" ContentHash="5ThfjN0bp0CFBuJpNpIvgg" DesignTimeRectangle="1016, 311, 127, 48" ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='INPUT' aaname='Quantity' type='text' /&gt;" FuzzySelectorArgument="&lt;webctrl id='quantity-item-1798552387198' tag='INPUT' type='text' class='form-control' aaname='Quantity' matching:id='fuzzy' fuzzylevel:id='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="05e3d3e3-f06d-4395-8246-c84b3712f662" InformativeScreenshot="500a2c7d8196aef4bf0db03d8281e7b7.jpg" IsResponsive="True" Reference="fjhNRIC8ZkqXQlvvGbQHvA/MVhPPRjuP0yjqFPES0m-UQ" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Free Invoice Generator | How to Create an Invoice Online - Wise' /&gt;" SearchSteps="Selector" Version="V7" WaitForReadyArgument="Interactive">
                   <uix:TargetAnchorable.Anchors>
-                    <scg:List x:TypeArguments="uix:ITarget" Capacity="4">
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
                       <uix:Target DesignTimeRectangle="1016, 285, 57, 22" ElementType="Text" FullSelectorArgument="&lt;webctrl tag='LABEL' innertext='Quantity' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='Quantity' class='control-label' tag='LABEL' type='' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' check:innerText='Quantity' /&gt;" Guid="ea6f5468-1604-4908-885c-f20b7b09002c" SearchSteps="Selector" />
                     </scg:List>
                   </uix:TargetAnchorable.Anchors>
@@ -311,16 +318,34 @@
                 </uix:VerifyExecutionTypeIntoOptions>
               </uix:NTypeInto.VerifyOptions>
             </uix:NTypeInto>
-            <ui:GetLastDownloadedFile File="{x:Null}" IgnoreFiles="{x:Null}" Timeout="{x:Null}" DisplayName="Wait for Downloading Invoice PDF" DownloadFolder="[Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), &quot;Downloads&quot;)]" FileResource="[downloaded_PDF]" sap:VirtualizedContainerService.HintSize="452,376" sap2010:WorkflowViewState.IdRef="GetLastDownloadedFile_1">
+            <uix:NMouseScroll KeyModifiers="{x:Null}" Direction="Down" DisplayName="Scroll Down" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="452,314.4" sap2010:WorkflowViewState.IdRef="NMouseScroll_3" InteractionMode="HardwareEvents" MovementUnits="1" ScopeIdentifier="dd57f97b-0510-45bf-a913-0e56b145c738" Version="V5">
+              <uix:NMouseScroll.SearchedElement>
+                <uix:SearchedElement>
+                  <uix:SearchedElement.InUiElement>
+                    <InArgument x:TypeArguments="ui:UiElement" />
+                  </uix:SearchedElement.InUiElement>
+                  <uix:SearchedElement.OutUiElement>
+                    <OutArgument x:TypeArguments="ui:UiElement" />
+                  </uix:SearchedElement.OutUiElement>
+                  <uix:SearchedElement.Target>
+                    <uix:TargetAnchorable BrowserURL="wise.com/us/invoice-generator" DesignTimeRectangle="342, 621, 1235, 60" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname='Create the invoice' parentid='invoice-generator' tag='BUTTON' type='button' /&gt;" Guid="6827eb14-b960-4b2d-90d7-1b1be728e165" InformativeScreenshot="2b9b899bd248bf25e7e5090fa6c3f158.jpg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Free Invoice Generator | How to Create an Invoice Online - Wise' /&gt;" SearchSteps="Selector" Version="V7" WaitForReadyArgument="Interactive" />
+                  </uix:SearchedElement.Target>
+                  <uix:SearchedElement.Timeout>
+                    <InArgument x:TypeArguments="x:Double" />
+                  </uix:SearchedElement.Timeout>
+                </uix:SearchedElement>
+              </uix:NMouseScroll.SearchedElement>
+            </uix:NMouseScroll>
+            <ui:GetLastDownloadedFile File="{x:Null}" IgnoreFiles="{x:Null}" Timeout="{x:Null}" DisplayName="Wait for Downloading Invoice PDF" DownloadFolder="[Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), &quot;Downloads&quot;)]" FileResource="[downloaded_PDF]" sap:VirtualizedContainerService.HintSize="452,375.2" sap2010:WorkflowViewState.IdRef="GetLastDownloadedFile_1">
               <ui:GetLastDownloadedFile.Body>
                 <ActivityAction>
-                  <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="450,245" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                  <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="449.6,244.8" sap2010:WorkflowViewState.IdRef="Sequence_3">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
-                    <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Create the invoice'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,185" sap2010:WorkflowViewState.IdRef="NClick_1" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="dd57f97b-0510-45bf-a913-0e56b145c738" Version="V5">
+                    <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Create the invoice'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,184.8" sap2010:WorkflowViewState.IdRef="NClick_1" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="dd57f97b-0510-45bf-a913-0e56b145c738" Version="V5">
                       <uix:NClick.Target>
                         <uix:TargetAnchorable BrowserURL="wise.com/us/invoice-generator" ContentHash="hbE75KhXX0WTLf0YXFn8gA" DesignTimeRectangle="467, 937, 988, 48" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname='Create the invoice' parentid='invoice-generator' tag='BUTTON' type='button' /&gt;" Guid="cb0e39f5-97bf-4502-bfce-0d9ba900dc71" InformativeScreenshot="ac66525f026943ebf0c06a933934ee9c.jpg" Reference="fjhNRIC8ZkqXQlvvGbQHvA/NvIJt8-yAUaVpqlEAP1Jmw" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Free Invoice Generator | How to Create an Invoice Online - Wise' /&gt;" SearchSteps="Selector" Version="V7" WaitForReadyArgument="Interactive" />
                       </uix:NClick.Target>
@@ -329,7 +354,7 @@
                 </ActivityAction>
               </ui:GetLastDownloadedFile.Body>
             </ui:GetLastDownloadedFile>
-            <ui:MoveFile ContinueOnError="{x:Null}" DestinationResource="{x:Null}" PathResource="{x:Null}" Destination="[in_FilePath]" DisplayName="Move File" sap:VirtualizedContainerService.HintSize="452,184" sap2010:WorkflowViewState.IdRef="MoveFile_2" Path="[downloaded_PDF.LocalPath]" />
+            <ui:MoveFile ContinueOnError="{x:Null}" DestinationResource="{x:Null}" PathResource="{x:Null}" Destination="[in_FilePath]" DisplayName="Move File" sap:VirtualizedContainerService.HintSize="452,183.2" sap2010:WorkflowViewState.IdRef="MoveFile_2" Path="[downloaded_PDF.LocalPath]" />
           </Sequence>
         </ActivityAction>
       </uix:NApplicationCard.Body>
@@ -348,6 +373,6 @@
         </uix:TargetApp>
       </uix:NApplicationCard.TargetApp>
     </uix:NApplicationCard>
-    <ui:LogMessage DisplayName="Start of Creating Invoice" sap:VirtualizedContainerService.HintSize="488,166" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[$&quot;Succesfully Created an Invoice for Request {in_TransactionItem.SpecificContent(&quot;Request ID&quot;)}&quot;]" />
+    <ui:LogMessage DisplayName="Start of Creating Invoice" sap:VirtualizedContainerService.HintSize="487.2,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[$&quot;Succesfully Created an Invoice for Request {in_TransactionItem.SpecificContent(&quot;Request ID&quot;)}&quot;]" />
   </Sequence>
 </Activity>

@@ -3,7 +3,7 @@
     "logF_BusinessProcessName": "Framework",
     "OrchestratorFolderName" : "Sprints_Project_3",
     "OrchestratorQueueName" : "Reservations",
-    "OrchestratorAssetName" : "Credentials",
+    "OrchestratorAssetName" : "App_Password",
     "SMTPServer" : "smtp.gmail.com",
     "SMTP_PortNumber" : 587,
     "InputFilePath" : "Data\\Input\\TravellersRequests.xlsx"
