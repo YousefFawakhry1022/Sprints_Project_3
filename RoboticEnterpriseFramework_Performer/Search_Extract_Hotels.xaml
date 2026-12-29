@@ -1,5 +1,6 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="SearchHotels" this:SearchHotels.in_HotelsInfoFilePath="[&quot;D:/Work/sprints/reports.xlsx&quot;]" this:SearchHotels.in_BookingWebsite="[&quot;https://www.booking.com/index.en-gb.html?selected_currency=EGP&quot;]" this:SearchHotels.in_Criteria="[&quot;cheapest&quot;]" this:SearchHotels.in_Rooms="[2]" this:SearchHotels.in_Travellers="[6]" this:SearchHotels.in_CheckOutDate="[&quot;10/01/2027&quot;]" this:SearchHotels.in_CheckInDate="[&quot;04/01/2027&quot;]" this:SearchHotels.in_Destination="[&quot;Mecca&quot;]" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd2="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="SearchHotels" this:SearchHotels.in_DateFormat="[&quot;dd-MM-yyyy&quot;]" this:SearchHotels.in_HotelsInfoFilePath="[&quot;D:/Work/sprints/reports.xlsx&quot;]" this:SearchHotels.in_BookingWebsite="[&quot;https://www.booking.com/index.en-gb.html?selected_currency=EGP&quot;]" this:SearchHotels.in_Criteria="[&quot;cheapest&quot;]" this:SearchHotels.in_Rooms="[2]" this:SearchHotels.in_Travellers="[6]" this:SearchHotels.in_CheckOutDate="[&quot;10-01-2027&quot;]" this:SearchHotels.in_CheckInDate="[&quot;04-01-2027&quot;]" this:SearchHotels.in_Destination="[&quot;Mecca&quot;]" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd2="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
+    <x:Property Name="in_DateFormat" Type="InArgument(x:String)" />
     <x:Property Name="in_HotelsInfoFilePath" Type="InArgument(x:String)" />
     <x:Property Name="in_BookingWebsite" Type="InArgument(x:String)" />
     <x:Property Name="in_Criteria" Type="InArgument(x:String)" />
@@ -142,7 +143,7 @@
       <AssemblyReference>System.IO.Packaging</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="SearchHotels" sap:VirtualizedContainerService.HintSize="846.8000000000001,9936" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="SearchHotels" sap:VirtualizedContainerService.HintSize="721.6,2664.8" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="variable1" />
       <Variable x:TypeArguments="x:String" Name="str_TargetStartDate" />
@@ -155,16 +156,16 @@
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <TryCatch DisplayName="Try Catch - search and exract hotels info" sap:VirtualizedContainerService.HintSize="721.6,9912.8" sap2010:WorkflowViewState.IdRef="TryCatch_2">
+    <TryCatch DisplayName="Try Catch - search and exract hotels info" sap:VirtualizedContainerService.HintSize="721.6,2641.6" sap2010:WorkflowViewState.IdRef="TryCatch_2">
       <TryCatch.Variables>
         <Variable x:TypeArguments="x:String" Name="checkout">
           <Variable.Default>
-            <VisualBasicValue x:TypeArguments="x:String" ExpressionText="DateTime.ParseExact(&#xD;&#xA;    in_CheckOutDate,&#xD;&#xA;    &quot;dd/MM/yyyy&quot;,&#xD;&#xA;    System.Globalization.CultureInfo.InvariantCulture&#xD;&#xA;).ToString(&#xD;&#xA;    &quot;yyyy-MM-dd&quot;,&#xD;&#xA;    System.Globalization.CultureInfo.InvariantCulture&#xD;&#xA;)" />
+            <VisualBasicValue x:TypeArguments="x:String" ExpressionText="DateTime.ParseExact(&#xD;&#xA;    in_CheckOutDate,&#xD;&#xA;    in_DateFormat,&#xD;&#xA;    System.Globalization.CultureInfo.InvariantCulture&#xD;&#xA;).ToString(&#xD;&#xA;    &quot;yyyy-MM-dd&quot;,&#xD;&#xA;    System.Globalization.CultureInfo.InvariantCulture)" />
           </Variable.Default>
         </Variable>
         <Variable x:TypeArguments="x:String" Name="checkin">
           <Variable.Default>
-            <VisualBasicValue x:TypeArguments="x:String" ExpressionText="DateTime.ParseExact(&#xD;&#xA;    in_CheckInDate,&#xD;&#xA;    &quot;dd/MM/yyyy&quot;,&#xD;&#xA;    System.Globalization.CultureInfo.InvariantCulture&#xD;&#xA;).ToString(&#xD;&#xA;    &quot;yyyy-MM-dd&quot;,&#xD;&#xA;    System.Globalization.CultureInfo.InvariantCulture&#xD;&#xA;&#x9;)" />
+            <VisualBasicValue x:TypeArguments="x:String" ExpressionText="DateTime.ParseExact(&#xD;&#xA;    in_CheckInDate,&#xD;&#xA;    in_DateFormat,&#xD;&#xA;    System.Globalization.CultureInfo.InvariantCulture&#xD;&#xA;).ToString(&#xD;&#xA;    &quot;yyyy-MM-dd&quot;,&#xD;&#xA;    System.Globalization.CultureInfo.InvariantCulture)" />
           </Variable.Default>
         </Variable>
       </TryCatch.Variables>
@@ -175,7 +176,7 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
       <TryCatch.Try>
-        <Sequence DisplayName="try" sap:VirtualizedContainerService.HintSize="720,9184.8" sap2010:WorkflowViewState.IdRef="Sequence_5">
+        <Sequence DisplayName="try" sap:VirtualizedContainerService.HintSize="720,1913.6" sap2010:WorkflowViewState.IdRef="Sequence_5">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -189,7 +190,7 @@
                     <OutArgument x:TypeArguments="x:String">[str_TargetStartDate]</OutArgument>
                   </ui:AssignOperation.To>
                   <ui:AssignOperation.Value>
-                    <InArgument x:TypeArguments="x:String">[DateTime.ParseExact(in_CheckInDate, "dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture).ToString("MMMM yyyy", System.Globalization.CultureInfo.InvariantCulture)]</InArgument>
+                    <InArgument x:TypeArguments="x:String">[DateTime.ParseExact(in_CheckInDate, in_DateFormat, System.Globalization.CultureInfo.InvariantCulture).ToString("MMMM yyyy", System.Globalization.CultureInfo.InvariantCulture)]</InArgument>
                   </ui:AssignOperation.Value>
                 </ui:AssignOperation>
                 <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_2">
@@ -197,7 +198,7 @@
                     <OutArgument x:TypeArguments="x:String">[str_TargetEndDate]</OutArgument>
                   </ui:AssignOperation.To>
                   <ui:AssignOperation.Value>
-                    <InArgument x:TypeArguments="x:String">[DateTime.ParseExact(in_CheckOutDate, "dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture).ToString("MMMM yyyy", System.Globalization.CultureInfo.InvariantCulture)]</InArgument>
+                    <InArgument x:TypeArguments="x:String">[DateTime.ParseExact(in_CheckOutDate,in_DateFormat, System.Globalization.CultureInfo.InvariantCulture).ToString("MMMM yyyy", System.Globalization.CultureInfo.InvariantCulture)]</InArgument>
                   </ui:AssignOperation.Value>
                 </ui:AssignOperation>
                 <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_3">
@@ -205,7 +206,7 @@
                     <OutArgument x:TypeArguments="x:Int32">[int_NightsNumber]</OutArgument>
                   </ui:AssignOperation.To>
                   <ui:AssignOperation.Value>
-                    <InArgument x:TypeArguments="x:Int32" xml:space="preserve">[(DateTime.ParseExact(in_CheckOutDate,  "dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture) - DateTime.ParseExact(in_CheckInDate, "dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture)).Days]</InArgument>
+                    <InArgument x:TypeArguments="x:Int32">[(DateTime.ParseExact(in_CheckOutDate, in_DateFormat, System.Globalization.CultureInfo.InvariantCulture) - DateTime.ParseExact(in_CheckInDate, in_DateFormat, System.Globalization.CultureInfo.InvariantCulture)).Days]</InArgument>
                   </ui:AssignOperation.Value>
                 </ui:AssignOperation>
               </scg:List>
@@ -245,10 +246,10 @@
               </Sequence>
             </If.Else>
           </If>
-          <If Condition="[DateTime.ParseExact(in_CheckInDate, &quot;dd/MM/yyyy&quot;, System.Globalization.CultureInfo.InvariantCulture) &lt; DateTime.Today OrElse DateTime.ParseExact(in_CheckOutDate, &quot;dd/MM/yyyy&quot; ,System.Globalization.CultureInfo.InvariantCulture) &lt; DateTime.Today]" DisplayName="If- one of dates is past" sap:VirtualizedContainerService.HintSize="686.4,56.8" sap2010:WorkflowViewState.IdRef="If_10">
+          <If Condition="[DateTime.ParseExact(in_CheckInDate, in_DateFormat, System.Globalization.CultureInfo.InvariantCulture) &lt; DateTime.Today OrElse DateTime.ParseExact(in_CheckOutDate, in_DateFormat ,System.Globalization.CultureInfo.InvariantCulture) &lt; DateTime.Today]" DisplayName="If- one of dates is past" sap:VirtualizedContainerService.HintSize="686.4,368.8" sap2010:WorkflowViewState.IdRef="If_10">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                 <x:Boolean x:Key="IsPinned">False</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
@@ -300,7 +301,7 @@
             </If.Else>
           </If>
           <ui:BuildDataTable DataTable="[out_dt_HotelInfo]" DisplayName="Build Data Table Hotel Info" sap:VirtualizedContainerService.HintSize="686.4,92" sap2010:WorkflowViewState.IdRef="BuildDataTable_2" TableInfo="&lt;NewDataSet&gt;&#xA;  &lt;xs:schema id=&quot;NewDataSet&quot; xmlns=&quot;&quot; xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:msdata=&quot;urn:schemas-microsoft-com:xml-msdata&quot;&gt;&#xA;    &lt;xs:element name=&quot;NewDataSet&quot; msdata:IsDataSet=&quot;true&quot; msdata:MainDataTable=&quot;TableName&quot; msdata:UseCurrentLocale=&quot;true&quot;&gt;&#xA;      &lt;xs:complexType&gt;&#xA;        &lt;xs:choice minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;&#xA;          &lt;xs:element name=&quot;TableName&quot;&gt;&#xA;            &lt;xs:complexType&gt;&#xA;              &lt;xs:sequence&gt;&#xA;                &lt;xs:element name=&quot;Name&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;URL&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Rating&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Reviews&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Price&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;              &lt;/xs:sequence&gt;&#xA;            &lt;/xs:complexType&gt;&#xA;          &lt;/xs:element&gt;&#xA;        &lt;/xs:choice&gt;&#xA;      &lt;/xs:complexType&gt;&#xA;    &lt;/xs:element&gt;&#xA;  &lt;/xs:schema&gt;&#xA;&lt;/NewDataSet&gt;" />
-          <uix:NApplicationCard AttachMode="ByInstance" CloseMode="[UiPath.UIAutomationNext.Enums.NAppCloseMode.Never]" DisplayName="Chrome Booking.com  Official site" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="686.4,7640" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" OpenMode="[UiPath.UIAutomationNext.Enums.NAppOpenMode.IfNotOpen]" ScopeGuid="e9382bf0-5943-4209-8d57-c2e34f5f8d57" Version="V2" WindowResize="Maximize">
+          <uix:NApplicationCard AttachMode="ByInstance" CloseMode="[UiPath.UIAutomationNext.Enums.NAppCloseMode.Never]" DisplayName="Chrome Booking.com  Official site" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="686.4,56.8" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" OpenMode="[UiPath.UIAutomationNext.Enums.NAppOpenMode.IfNotOpen]" ScopeGuid="e9382bf0-5943-4209-8d57-c2e34f5f8d57" Version="V2" WindowResize="Maximize">
             <uix:NApplicationCard.Body>
               <ActivityAction x:TypeArguments="x:Object">
                 <ActivityAction.Argument>
@@ -753,7 +754,7 @@
             </uix:NApplicationCard.TargetApp>
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
                 <x:Boolean x:Key="IsPinned">False</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
