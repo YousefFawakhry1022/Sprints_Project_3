@@ -1,6 +1,15 @@
 {
   "Settings": {
-    "logF_BusinessProcessName": "Framework"
+    "logF_BusinessProcessName": "Reporter",
+    "OrchestratorFolderName": "Sprints_Project_3",
+    "OrchestratorQueueName": "Reservations",
+    "OrchestratorAssetName": "Credentials",
+    "SMTPServer": "smtp.gmail.com",
+    "SMTP_PortNumber": 587,
+    "ReporterMail": "ssara.amr567@gmail.com",
+     "ReportPath": "Output\\Report\\DailyReport.xlsx",
+    "ReportTemplatePath": "Data\\ReportTemplate.xlsx"
+    
   },
   "Constants": {
     "MaxRetryNumber": 0,
