@@ -13,7 +13,8 @@
     "SmtpPort": 587,
     "EmailCredentialAsset": "HotelInvoices_Email",
     "OrchestratorFolder": "sprints_Project_3",
-    "OrchestratorQueue": "Reservations"
+    "OrchestratorQueue": "Reservations",
+    "DateFormat" : "dd-MM-yyyy"
   },
   "Constants": {
     "MaxRetryNumber": 0,
