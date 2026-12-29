@@ -103,15 +103,18 @@
       <AssemblyReference>System.Private.Xml</AssemblyReference>
       <AssemblyReference>System.Data.Common</AssemblyReference>
       <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.AccessControl</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.DriveInfo</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.Watcher</AssemblyReference>
+      <AssemblyReference>System.IO.Packaging</AssemblyReference>
     </scg:List>
   </TextExpression.ReferencesForImplementation>
-  <Sequence sap2010:Annotation.AnnotationText="Invoke major steps of the business process, which are usually implemented by multiple subworkflows.&#xA;&#xA;If a BusinessRuleException is thrown, the transaction is skipped. &#xA;If another kind of exception occurs, the current transaction can be retried. " DisplayName="Process" sap:VirtualizedContainerService.HintSize="848.4000000000001,706.4" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence sap2010:Annotation.AnnotationText="Invoke major steps of the business process, which are usually implemented by multiple subworkflows.&#xA;&#xA;If a BusinessRuleException is thrown, the transaction is skipped. &#xA;If another kind of exception occurs, the current transaction can be retried. " DisplayName="Process" sap:VirtualizedContainerService.HintSize="994,1728" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
-      <Variable x:TypeArguments="sd:DataTable" Name="dt_HotelInfo">
-        <Variable.Default>
-          <VisualBasicValue x:TypeArguments="sd:DataTable" ExpressionText="New DataTable" />
-        </Variable.Default>
-      </Variable>
+      <Variable x:TypeArguments="sd:DataTable" Name="dtTopHotels" />
+      <Variable x:TypeArguments="x:String" Name="strHotelsFile" />
+      <Variable x:TypeArguments="x:String" Name="strRequestFolder" />
+      <Variable x:TypeArguments="sd:DataTable" Default="[New DataTable]" Name="dt_HotelInfo" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -120,10 +123,18 @@
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
     <ui:LogMessage DisplayName="Log Message Process Start" sap:VirtualizedContainerService.HintSize="449.6,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Started Process&quot;]" />
+    <Assign DisplayName="Build request folder path" sap:VirtualizedContainerService.HintSize="449.6,174.4" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[strRequestFolder]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[Path.Combine(in_Config("OutputFolder").ToString, in_Config("RequestFolderPrefix").ToString + in_TransactionItem.Reference)]</InArgument>
+      </Assign.Value>
+    </Assign>
     <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke CheckRooms" sap:VirtualizedContainerService.HintSize="449.6,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="CheckRooms.xaml">
       <ui:InvokeWorkflowFile.Arguments>
-        <InArgument x:TypeArguments="x:Int32" x:Key="in_Rooms">[CInt(in_TransactionItem.SpecificContent("Rooms").ToString)]</InArgument>
-        <InArgument x:TypeArguments="x:Int32" x:Key="in_Travellers">[CInt(in_TransactionItem.SpecificContent("Travellers").ToString)]</InArgument>
+        <InArgument x:TypeArguments="x:Int32" x:Key="in_Rooms">[CInt(in_TransactionItem.SpecificContent("No of Rooms").ToString)]</InArgument>
+        <InArgument x:TypeArguments="x:Int32" x:Key="in_Travellers">[CInt(in_TransactionItem.SpecificContent("No of travellers").ToString)]</InArgument>
       </ui:InvokeWorkflowFile.Arguments>
     </ui:InvokeWorkflowFile>
     <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Search_Extract_Hotels - Invoke Workflow File (Search_Extract_Hotels.xaml)" sap:VirtualizedContainerService.HintSize="449.6,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="Search_Extract_Hotels.xaml">
@@ -131,14 +142,54 @@
         <InArgument x:TypeArguments="x:String" x:Key="in_HotelsInfoFilePath">[in_Config("HotelsInfoFilePath").ToString]</InArgument>
         <InArgument x:TypeArguments="x:String" x:Key="in_BookingWebsite">[in_Config("BookingUrl").ToString]</InArgument>
         <InArgument x:TypeArguments="x:String" x:Key="in_Criteria">[in_TransactionItem.SpecificContent("Criteria").ToString]</InArgument>
-        <InArgument x:TypeArguments="x:Int32" x:Key="in_Rooms">[CInt(in_TransactionItem.SpecificContent("Rooms").ToString)]</InArgument>
-        <InArgument x:TypeArguments="x:Int32" x:Key="in_Travellers">[CInt(in_TransactionItem.SpecificContent("Travellers").ToString)]</InArgument>
-        <InArgument x:TypeArguments="x:String" x:Key="in_CheckOutDate">[in_TransactionItem.SpecificContent("CheckOutDate").ToString]</InArgument>
-        <InArgument x:TypeArguments="x:String" x:Key="in_CheckInDate">[in_TransactionItem.SpecificContent("CheckInDate").ToString]</InArgument>
+        <InArgument x:TypeArguments="x:Int32" x:Key="in_Rooms">[CInt(in_TransactionItem.SpecificContent("No of Rooms").ToString)]</InArgument>
+        <InArgument x:TypeArguments="x:Int32" x:Key="in_Travellers">[CInt(in_TransactionItem.SpecificContent("No of travellers").ToString)]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_CheckOutDate">[in_TransactionItem.SpecificContent("Check-out").ToString]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_CheckInDate">[in_TransactionItem.SpecificContent("Check-in").ToString]</InArgument>
         <InArgument x:TypeArguments="x:String" x:Key="in_Destination">[in_TransactionItem.SpecificContent("Destination").ToString]</InArgument>
         <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dt_HotelInfo">[dt_HotelInfo]</OutArgument>
       </ui:InvokeWorkflowFile.Arguments>
     </ui:InvokeWorkflowFile>
-    <ui:Comment DisplayName="Comment (placeholder)" sap:VirtualizedContainerService.HintSize="449.6,79.2" sap2010:WorkflowViewState.IdRef="Comment_1" Text="//  Invoke steps of the process" />
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="SelectTopThree - Invoke Workflow File (SelectTopThree.xaml)" sap:VirtualizedContainerService.HintSize="449.6,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="SelectTopThree.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dtAllHotels">[dt_HotelInfo]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_Criteria">[in_TransactionItem.SpecificContent("Criteria").ToString]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_RequestID">[in_TransactionItem.Reference]</InArgument>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dtHotels">[dtTopHotels]</OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="GetHotelAddresses - Invoke Workflow File (GetHotelAddresses.xaml)" sap:VirtualizedContainerService.HintSize="449.6,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_4" UnSafe="False" WorkflowFileName="GetHotelAddresses_original.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InOutArgument x:TypeArguments="sd:DataTable" x:Key="io_dtHotels">[dtTopHotels]</InOutArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_BookingUrl">[in_Config("BookingUrl").ToString]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_RequestID">[in_TransactionItem.Reference]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="SaveRecommendedHotels - Invoke Workflow File (SaveRecommendedHotels.xaml)" sap:VirtualizedContainerService.HintSize="449.6,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_5" UnSafe="False" WorkflowFileName="SaveRecommendedHotels.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dtHotels">[dtTopHotels]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_OutputFolder">[strRequestFolder]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_FileName">[in_Config("HotelsFileName").ToString]</InArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_FilePath">[strHotelsFile]</OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="449.6,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Request &quot; + in_TransactionItem.Reference + &quot;: hotels saved to &quot; + strHotelsFile]" />
+    <ui:CommentOut Body="{x:Null}" DisplayName="CreateInvoice" sap:VirtualizedContainerService.HintSize="449.6,56.8" sap2010:WorkflowViewState.IdRef="CommentOut_1">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:CommentOut>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="SendSuccessEmail - Invoke Workflow File (SendSuccessEmail.xaml)" sap:VirtualizedContainerService.HintSize="449.6,167.2" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_7" UnSafe="False" WorkflowFileName="SendSuccessEmail.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="in_RequestFolder">[strRequestFolder]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_FirstName">[in_TransactionItem.SpecificContent("First Name").ToString]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_To">[in_TransactionItem.SpecificContent("Email").ToString]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_RequestID">[in_TransactionItem.Reference]</InArgument>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
   </Sequence>
 </Activity>
