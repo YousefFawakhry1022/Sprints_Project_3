@@ -1,9 +1,9 @@
 {
   "Settings": {
     "logF_BusinessProcessName": "Framework",
-    "OrchestratorFolderName" : "Shared",
+    "OrchestratorFolderName" : "Sprint_Project_3",
     "OrchestratorQueueName" : "Reservations",
-    "OrchestratorAssetName" : "App_Password",
+    "OrchestratorAssetName" : "Credentials",
     "SMTPServer" : "smtp.gmail.com",
     "SMTP_PortNumber" : 587,
     "InputFilePath" : "Data\\Input\\TravellersRequests.xlsx"
