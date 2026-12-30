@@ -1,4 +1,4 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="SearchHotels" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd2="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="SearchHotels" this:SearchHotels.in_Rooms="0" this:SearchHotels.in_Travellers="0" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd2="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
     <x:Property Name="in_DateFormat" Type="InArgument(x:String)" />
     <x:Property Name="in_HotelsInfoFilePath" Type="InArgument(x:String)" />
@@ -154,19 +154,19 @@
       <x:Boolean x:Key="ShouldCollapseAll">True</x:Boolean>
     </scg:Dictionary>
   </sap:WorkflowViewStateService.ViewState>
-  <Sequence DisplayName="SearchHotels" sap:VirtualizedContainerService.HintSize="849.2,410.4" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="SearchHotels" sap:VirtualizedContainerService.HintSize="849.2,2496" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="str_TargetStartDate" />
       <Variable x:TypeArguments="x:String" Name="str_TargetEndDate" />
-      <Variable x:TypeArguments="x:Int32" Name="int_NightsNumber" />
       <Variable x:TypeArguments="sd:DataTable" Default="[New DataTable]" Name="dt_HotelCards" />
+      <Variable x:TypeArguments="x:Int32" Default="0" Name="int_NightsNumber" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <TryCatch sap2010:Annotation.AnnotationText="SearchHotels: searches Booking.com for hotels and saves the results to Excel.&#xA;&#xA;Steps:&#xA;1. Validates the inputs (1-90 nights, no past dates, at least 1 traveller and 1 room).&#xA;2. Enters the destination, dates, travellers and rooms, then searches.&#xA;3. Stops with an error if no hotels are found or the city does not match.&#xA;4. Sorts by property rating (&quot;quality&quot;) or by lowest price.&#xA;5. Extracts name, URL, rating, reviews and price (EGP, whole stay).&#xA;6. Replaces the old Excel file with the new results.&#xA;&#xA;Inputs: in_Destination, in_CheckInDate, in_CheckOutDate, in_DateFormat, in_Travellers, in_Rooms, in_Criteria, in_BookingWebsite, in_HotelsInfoFilePath." DisplayName="Try Catch - search and extract hotels info" sap:VirtualizedContainerService.HintSize="449.6,387.2" sap2010:WorkflowViewState.IdRef="TryCatch_2">
+    <TryCatch sap2010:Annotation.AnnotationText="SearchHotels: searches Booking.com for hotels and saves the results to Excel.&#xA;&#xA;Steps:&#xA;1. Validates the inputs (1-90 nights, no past dates, at least 1 traveller and 1 room).&#xA;2. Enters the destination, dates, travellers and rooms, then searches.&#xA;3. Stops with an error if no hotels are found or the city does not match.&#xA;4. Sorts by property rating (&quot;quality&quot;) or by lowest price.&#xA;5. Extracts name, URL, rating, reviews and price (EGP, whole stay).&#xA;6. Replaces the old Excel file with the new results.&#xA;&#xA;Inputs: in_Destination, in_CheckInDate, in_CheckOutDate, in_DateFormat, in_Travellers, in_Rooms, in_Criteria, in_BookingWebsite, in_HotelsInfoFilePath." DisplayName="Try Catch - search and extract hotels info" sap:VirtualizedContainerService.HintSize="521.6,2472.8" sap2010:WorkflowViewState.IdRef="TryCatch_2">
       <TryCatch.Variables>
         <Variable x:TypeArguments="x:String" Default="[DateTime.ParseExact(&#xA;    in_CheckOutDate,&#xA;    in_DateFormat,&#xA;    System.Globalization.CultureInfo.InvariantCulture&#xA;).ToString(&#xA;    &quot;yyyy-MM-dd&quot;,&#xA;    System.Globalization.CultureInfo.InvariantCulture)]" Name="checkout" />
         <Variable x:TypeArguments="x:String" Default="[DateTime.ParseExact(&#xA;    in_CheckInDate,&#xA;    in_DateFormat,&#xA;    System.Globalization.CultureInfo.InvariantCulture&#xA;).ToString(&#xA;    &quot;yyyy-MM-dd&quot;,&#xA;    System.Globalization.CultureInfo.InvariantCulture)]" Name="checkin" />
@@ -174,20 +174,20 @@
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
           <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
       <TryCatch.Try>
-        <Sequence DisplayName="try" sap:VirtualizedContainerService.HintSize="720,6964" sap2010:WorkflowViewState.IdRef="Sequence_5">
+        <Sequence DisplayName="try" sap:VirtualizedContainerService.HintSize="520,2052" sap2010:WorkflowViewState.IdRef="Sequence_5">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              <x:Boolean x:Key="IsPinned">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <ui:LogMessage DisplayName="Log Message -&quot;Searching started" sap:VirtualizedContainerService.HintSize="686.4,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_4" Message="[&quot;Searching Hotels started...&quot;]" />
-          <ui:MultipleAssign DisplayName="Multiple Assign dates to format Month Year" sap:VirtualizedContainerService.HintSize="686.4,212" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
+          <ui:LogMessage DisplayName="Log Message -&quot;Searching started" sap:VirtualizedContainerService.HintSize="486.4,56.8" sap2010:WorkflowViewState.IdRef="LogMessage_4" Message="[&quot;Searching Hotels started...&quot;]" />
+          <ui:MultipleAssign DisplayName="Multiple Assign dates to format Month Year" sap:VirtualizedContainerService.HintSize="486.4,56.8" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
             <ui:MultipleAssign.AssignOperations>
               <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4">
                 <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_1">
@@ -223,7 +223,7 @@
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
           </ui:MultipleAssign>
-          <If Condition="[int_NightsNumber &gt; 90]" DisplayName="If-check nights is more than 90" sap:VirtualizedContainerService.HintSize="686.4,56.8" sap2010:WorkflowViewState.IdRef="If_8">
+          <If Condition="[int_NightsNumber &gt; 90]" DisplayName="If-check nights is more than 90" sap:VirtualizedContainerService.HintSize="486.4,56.8" sap2010:WorkflowViewState.IdRef="If_8">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -251,7 +251,7 @@
               </Sequence>
             </If.Else>
           </If>
-          <If Condition="[DateTime.ParseExact(in_CheckInDate, in_DateFormat, System.Globalization.CultureInfo.InvariantCulture) &lt; DateTime.Today OrElse DateTime.ParseExact(in_CheckOutDate, in_DateFormat ,System.Globalization.CultureInfo.InvariantCulture) &lt; DateTime.Today]" DisplayName="If- one of dates is past" sap:VirtualizedContainerService.HintSize="686.4,56.8" sap2010:WorkflowViewState.IdRef="If_10">
+          <If Condition="[DateTime.ParseExact(in_CheckInDate, in_DateFormat, System.Globalization.CultureInfo.InvariantCulture) &lt; DateTime.Today OrElse DateTime.ParseExact(in_CheckOutDate, in_DateFormat ,System.Globalization.CultureInfo.InvariantCulture) &lt; DateTime.Today]" DisplayName="If- one of dates is past" sap:VirtualizedContainerService.HintSize="486.4,56.8" sap2010:WorkflowViewState.IdRef="If_10">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -278,7 +278,7 @@
               </Sequence>
             </If.Else>
           </If>
-          <If Condition="[int_NightsNumber &lt; 1 OrElse in_Travellers &lt; 1 OrElse in_Rooms &lt; 1]" DisplayName="If-travellers and rooms must be at least 1 and check out after check in" sap:VirtualizedContainerService.HintSize="686.4,56.8" sap2010:WorkflowViewState.IdRef="If_12">
+          <If Condition="[int_NightsNumber &lt; 1 OrElse in_Travellers &lt; 1 OrElse in_Rooms &lt; 1]" DisplayName="If-travellers and rooms must be at least 1 and check out after check in" sap:VirtualizedContainerService.HintSize="486.4,56.8" sap2010:WorkflowViewState.IdRef="If_12">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -305,14 +305,14 @@
               </Sequence>
             </If.Else>
           </If>
-          <ui:BuildDataTable DataTable="[out_dt_HotelInfo]" DisplayName="Build Data Table Hotel Info" sap:VirtualizedContainerService.HintSize="686.4,92" sap2010:WorkflowViewState.IdRef="BuildDataTable_2" TableInfo="&lt;NewDataSet&gt;&#xA;  &lt;xs:schema id=&quot;NewDataSet&quot; xmlns=&quot;&quot; xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:msdata=&quot;urn:schemas-microsoft-com:xml-msdata&quot;&gt;&#xA;    &lt;xs:element name=&quot;NewDataSet&quot; msdata:IsDataSet=&quot;true&quot; msdata:MainDataTable=&quot;TableName&quot; msdata:UseCurrentLocale=&quot;true&quot;&gt;&#xA;      &lt;xs:complexType&gt;&#xA;        &lt;xs:choice minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;&#xA;          &lt;xs:element name=&quot;TableName&quot;&gt;&#xA;            &lt;xs:complexType&gt;&#xA;              &lt;xs:sequence&gt;&#xA;                &lt;xs:element name=&quot;Name&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;URL&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Rating&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Reviews&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Price&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;              &lt;/xs:sequence&gt;&#xA;            &lt;/xs:complexType&gt;&#xA;          &lt;/xs:element&gt;&#xA;        &lt;/xs:choice&gt;&#xA;      &lt;/xs:complexType&gt;&#xA;    &lt;/xs:element&gt;&#xA;  &lt;/xs:schema&gt;&#xA;&lt;/NewDataSet&gt;" />
-          <uix:NApplicationCard AttachMode="ByInstance" CloseMode="[UiPath.UIAutomationNext.Enums.NAppCloseMode.Never]" DisplayName="Chrome Booking.com  Official site" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="686.4,5640.8" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" OpenMode="[UiPath.UIAutomationNext.Enums.NAppOpenMode.IfNotOpen]" ScopeGuid="e9382bf0-5943-4209-8d57-c2e34f5f8d57" Version="V2" WindowResize="Maximize">
+          <ui:BuildDataTable DataTable="[out_dt_HotelInfo]" DisplayName="Build Data Table Hotel Info" sap:VirtualizedContainerService.HintSize="486.4,56.8" sap2010:WorkflowViewState.IdRef="BuildDataTable_2" TableInfo="&lt;NewDataSet&gt;&#xA;  &lt;xs:schema id=&quot;NewDataSet&quot; xmlns=&quot;&quot; xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:msdata=&quot;urn:schemas-microsoft-com:xml-msdata&quot;&gt;&#xA;    &lt;xs:element name=&quot;NewDataSet&quot; msdata:IsDataSet=&quot;true&quot; msdata:MainDataTable=&quot;TableName&quot; msdata:UseCurrentLocale=&quot;true&quot;&gt;&#xA;      &lt;xs:complexType&gt;&#xA;        &lt;xs:choice minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;&#xA;          &lt;xs:element name=&quot;TableName&quot;&gt;&#xA;            &lt;xs:complexType&gt;&#xA;              &lt;xs:sequence&gt;&#xA;                &lt;xs:element name=&quot;Name&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;URL&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Rating&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Reviews&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Price&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;              &lt;/xs:sequence&gt;&#xA;            &lt;/xs:complexType&gt;&#xA;          &lt;/xs:element&gt;&#xA;        &lt;/xs:choice&gt;&#xA;      &lt;/xs:complexType&gt;&#xA;    &lt;/xs:element&gt;&#xA;  &lt;/xs:schema&gt;&#xA;&lt;/NewDataSet&gt;" />
+          <uix:NApplicationCard AttachMode="ByInstance" CloseMode="[UiPath.UIAutomationNext.Enums.NAppCloseMode.Never]" DisplayName="Chrome Booking.com  Official site" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="486.4,1376" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" OpenMode="[UiPath.UIAutomationNext.Enums.NAppOpenMode.IfNotOpen]" ScopeGuid="e9382bf0-5943-4209-8d57-c2e34f5f8d57" Version="V2" WindowResize="Maximize">
             <uix:NApplicationCard.Body>
               <ActivityAction x:TypeArguments="x:Object">
                 <ActivityAction.Argument>
                   <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
                 </ActivityAction.Argument>
-                <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="684.8,5437.6" sap2010:WorkflowViewState.IdRef="Sequence_2">
+                <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="484.8,1172.8" sap2010:WorkflowViewState.IdRef="Sequence_2">
                   <Sequence.Variables>
                     <Variable x:TypeArguments="x:String" Name="str_Rooms" />
                     <Variable x:TypeArguments="x:String" Name="str_Adults" />
@@ -321,9 +321,10 @@
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'Enter destination'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="651.2,245.6" sap2010:WorkflowViewState.IdRef="NTypeInto_1" InteractionMode="SameAsCard" ScopeIdentifier="e9382bf0-5943-4209-8d57-c2e34f5f8d57" Text="[in_Destination]" Version="V5">
+                  <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'Enter destination'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="451.2,56.8" sap2010:WorkflowViewState.IdRef="NTypeInto_1" InteractionMode="SameAsCard" ScopeIdentifier="e9382bf0-5943-4209-8d57-c2e34f5f8d57" Text="[in_Destination]" Version="V5">
                     <uix:NTypeInto.Target>
                       <uix:TargetAnchorable BrowserURL="booking.com/index.html" DesignTimeRectangle="327, 358, 407, 25" ElementType="DropDown" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='searchbox-horizontal-destination-input' tag='INPUT' aaname='Enter destination'  /&gt;" FuzzySelectorArgument="&lt;webctrl id='searchbox-horizontal-destination-input' tag='INPUT' aaname='Enter destination'  /&gt;" Guid="68e68b0a-e807-4f34-a709-cd4e5f4c1ef5" InformativeScreenshot="510ef1f9ad589fd9769e265081c039d6.jpg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Booking.com | Official site | The best hotels, flights, car rentals &amp;amp; accommodations' /&gt;" SearchSteps="Selector" Version="V7" WaitForReadyArgument="Interactive">
                         <uix:TargetAnchorable.Anchors>
@@ -344,12 +345,12 @@
                       </uix:VerifyExecutionTypeIntoOptions>
                     </uix:NTypeInto.VerifyOptions>
                   </uix:NTypeInto>
-                  <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Select datesCheck-in da…'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="486.4,193.6" sap2010:WorkflowViewState.IdRef="NClick_6" InteractionMode="Simulate" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="e9382bf0-5943-4209-8d57-c2e34f5f8d57" Version="V5">
+                  <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Select datesCheck-in da…'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="451.2,56.8" sap2010:WorkflowViewState.IdRef="NClick_6" InteractionMode="Simulate" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="e9382bf0-5943-4209-8d57-c2e34f5f8d57" Version="V5">
                     <uix:NClick.Target>
                       <uix:TargetAnchorable BrowserURL="booking.com/index.html" DesignTimeRectangle="759, 341, 351, 42" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl parentid='SearchBoxDesktop' tag='BUTTON' aaname='Select dates*'/&gt;" FuzzyAccuracy="1" FuzzySelectorArgument="&lt;webctrl parentid='SearchBoxDesktop' tag='BUTTON' aaname='Select dates*'/&gt;" Guid="2440adad-8090-4cf1-ace3-4c4556fce0a9" InformativeScreenshot="65ae1f466c5b05f91c4fa16f33fc2a3d.jpg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Booking.com | Official site | The best hotels, flights, car rentals &amp;amp; accommodations' /&gt;" SearchSteps="Selector" Version="V7" WaitForReadyArgument="Interactive" />
                     </uix:NClick.Target>
                   </uix:NClick>
-                  <ui:InterruptibleWhile CurrentIndex="{x:Null}" Condition="True" DisplayName="While loop to check start month appear or not" sap:VirtualizedContainerService.HintSize="486.4,1046.4" sap2010:WorkflowViewState.IdRef="InterruptibleWhile_1">
+                  <ui:InterruptibleWhile CurrentIndex="{x:Null}" Condition="True" DisplayName="While loop to check start month appear or not" sap:VirtualizedContainerService.HintSize="451.2,56.8" sap2010:WorkflowViewState.IdRef="InterruptibleWhile_1">
                     <ui:InterruptibleWhile.Body>
                       <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="484.8,916" sap2010:WorkflowViewState.IdRef="Sequence_4">
                         <Sequence.Variables>
@@ -444,7 +445,7 @@
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
                   </ui:InterruptibleWhile>
-                  <ui:InterruptibleWhile CurrentIndex="{x:Null}" Condition="True" DisplayName="While loop to check End month appear or not" sap:VirtualizedContainerService.HintSize="486.4,1183.2" sap2010:WorkflowViewState.IdRef="InterruptibleWhile_2">
+                  <ui:InterruptibleWhile CurrentIndex="{x:Null}" Condition="True" DisplayName="While loop to check End month appear or not" sap:VirtualizedContainerService.HintSize="451.2,56.8" sap2010:WorkflowViewState.IdRef="InterruptibleWhile_2">
                     <ui:InterruptibleWhile.Body>
                       <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="484.8,1052.8" sap2010:WorkflowViewState.IdRef="Sequence_13">
                         <Sequence.Variables>
@@ -507,12 +508,12 @@
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
                   </ui:InterruptibleWhile>
-                  <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Select occupancy'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="651.2,193.6" sap2010:WorkflowViewState.IdRef="NClick_17" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="e9382bf0-5943-4209-8d57-c2e34f5f8d57" Version="V5">
+                  <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Select occupancy'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="451.2,56.8" sap2010:WorkflowViewState.IdRef="NClick_17" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="e9382bf0-5943-4209-8d57-c2e34f5f8d57" Version="V5">
                     <uix:NClick.Target>
                       <uix:TargetAnchorable BrowserURL="booking.com/index.html" DesignTimeRectangle="1180, 624, 267, 25" ElementType="Container" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl data-testid='occupancy-config' tag='BUTTON' /&gt;" Guid="da5e7f66-9015-499b-af26-ad778982056a" InformativeScreenshot="ea0a60424aaf5a61aac21d2c2dc9d147.jpg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Booking.com | Official site | The best hotels, flights, car rentals &amp;amp; accommodations' /&gt;" SearchSteps="Selector" Version="V7" WaitForReadyArgument="Interactive" />
                     </uix:NClick.Target>
                   </uix:NClick>
-                  <ui:InterruptibleWhile CurrentIndex="{x:Null}" Condition="True" DisplayName="While to make adults equal travellers" sap:VirtualizedContainerService.HintSize="651.2,56.8" sap2010:WorkflowViewState.IdRef="InterruptibleWhile_3">
+                  <ui:InterruptibleWhile CurrentIndex="{x:Null}" Condition="True" DisplayName="While to make adults equal travellers" sap:VirtualizedContainerService.HintSize="451.2,56.8" sap2010:WorkflowViewState.IdRef="InterruptibleWhile_3">
                     <ui:InterruptibleWhile.Body>
                       <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="520,1183.2" sap2010:WorkflowViewState.IdRef="Sequence_15">
                         <sap:WorkflowViewStateService.ViewState>
@@ -605,7 +606,7 @@
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
                   </ui:InterruptibleWhile>
-                  <ui:InterruptibleWhile CurrentIndex="{x:Null}" Condition="True" DisplayName="While to make adults equal travellers" sap:VirtualizedContainerService.HintSize="651.2,56.8" sap2010:WorkflowViewState.IdRef="InterruptibleWhile_5">
+                  <ui:InterruptibleWhile CurrentIndex="{x:Null}" Condition="True" DisplayName="While to make adults equal travellers" sap:VirtualizedContainerService.HintSize="451.2,56.8" sap2010:WorkflowViewState.IdRef="InterruptibleWhile_5">
                     <ui:InterruptibleWhile.Body>
                       <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="520,1183.2" sap2010:WorkflowViewState.IdRef="Sequence_24">
                         <sap:WorkflowViewStateService.ViewState>
@@ -698,13 +699,13 @@
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
                   </ui:InterruptibleWhile>
-                  <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Search'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="651.2,193.6" sap2010:WorkflowViewState.IdRef="NClick_23" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="e9382bf0-5943-4209-8d57-c2e34f5f8d57" Version="V5">
+                  <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Search'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="451.2,56.8" sap2010:WorkflowViewState.IdRef="NClick_23" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="e9382bf0-5943-4209-8d57-c2e34f5f8d57" Version="V5">
                     <uix:NClick.Target>
                       <uix:TargetAnchorable BrowserURL="booking.com/index.html" ContentHash="f4ttmS-j6kWX44lT0lN8Fg" DesignTimeRectangle="1502, 331, 145, 62" ElementType="Button" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl tag='BUTTON' type='submit' aaname='Search' check:innerText='Search' /&gt;" Guid="c45919b6-e71d-4f06-a1f9-3b25cf9af2a1" InformativeScreenshot="28691b731705cd668c414df3193aa1af.jpg" Reference="3wka0oGZ8EWldI1E64Kjcw/uavuaB-6rUC_z5UoXFqTqQ" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Booking.com | Official site | The best hotels, flights, car rentals &amp;amp; accommodations' /&gt;" SearchSteps="FuzzySelector" Version="V7" WaitForReadyArgument="Interactive" />
                     </uix:NClick.Target>
                   </uix:NClick>
-                  <uix:NGetUrl CurrentUrl="[str_Url]" DelayBefore="3" DisplayName="Get URL" sap:VirtualizedContainerService.HintSize="651.2,56.8" sap2010:WorkflowViewState.IdRef="NGetUrl_2" ScopeIdentifier="e9382bf0-5943-4209-8d57-c2e34f5f8d57" Version="V5" />
-                  <If Condition="[Not str_Url.Contains(&quot;ac_suggestion_list_length&quot;)]" DisplayName="If -  check Url" sap:VirtualizedContainerService.HintSize="651.2,56.8" sap2010:WorkflowViewState.IdRef="If_16">
+                  <uix:NGetUrl CurrentUrl="[str_Url]" DelayBefore="3" DisplayName="Get URL" sap:VirtualizedContainerService.HintSize="451.2,56.8" sap2010:WorkflowViewState.IdRef="NGetUrl_2" ScopeIdentifier="e9382bf0-5943-4209-8d57-c2e34f5f8d57" Version="V5" />
+                  <If Condition="[Not str_Url.Contains(&quot;ac_suggestion_list_length&quot;)]" DisplayName="If -  check Url" sap:VirtualizedContainerService.HintSize="451.2,56.8" sap2010:WorkflowViewState.IdRef="If_16">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -739,7 +740,7 @@
                       </Sequence>
                     </If.Else>
                   </If>
-                  <uix:NCheckState DelayBefore="5" DisplayName="Check if hotels not found" HealingAgentBehavior="Disabled" sap:VirtualizedContainerService.HintSize="651.2,1300.8" sap2010:WorkflowViewState.IdRef="NCheckState_1" ScopeIdentifier="e9382bf0-5943-4209-8d57-c2e34f5f8d57" Version="V5">
+                  <uix:NCheckState DelayBefore="5" DisplayName="Check if hotels not found" HealingAgentBehavior="Disabled" sap:VirtualizedContainerService.HintSize="451.2,56.8" sap2010:WorkflowViewState.IdRef="NCheckState_1" ScopeIdentifier="e9382bf0-5943-4209-8d57-c2e34f5f8d57" Version="V5">
                     <uix:NCheckState.IfExists>
                       <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="649.6,173.6" sap2010:WorkflowViewState.IdRef="Sequence_31">
                         <sap:WorkflowViewStateService.ViewState>
@@ -799,28 +800,39 @@
                     </uix:NCheckState.Target>
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
                         <x:Boolean x:Key="IsPinned">False</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
                   </uix:NCheckState>
-                  <If Condition="[in_Criteria.Trim.ToLower = &quot;quality&quot;]" DisplayName="If- check criteria quality or low price" sap:VirtualizedContainerService.HintSize="651.2,660" sap2010:WorkflowViewState.IdRef="If_9">
+                  <If Condition="[in_Criteria.Trim.ToLower = &quot;quality&quot;]" DisplayName="If- check criteria quality or low price" sap:VirtualizedContainerService.HintSize="451.2,440" sap2010:WorkflowViewState.IdRef="If_9">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
                     <If.Then>
                       <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,244.8" sap2010:WorkflowViewState.IdRef="Sequence_27">
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">True</x:Boolean>
                           </scg:Dictionary>
                         </sap:WorkflowViewStateService.ViewState>
-                        <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Property rating (high t…'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,184.8" sap2010:WorkflowViewState.IdRef="NClick_25" InteractionMode="Simulate" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="e9382bf0-5943-4209-8d57-c2e34f5f8d57" Version="V5">
+                        <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Top reviewed'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,184.8" sap2010:WorkflowViewState.IdRef="NClick_25" InteractionMode="Simulate" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="e9382bf0-5943-4209-8d57-c2e34f5f8d57" Version="V5">
                           <uix:NClick.Target>
-                            <uix:TargetAnchorable BrowserURL="booking.com/searchresults.html" DesignTimeRectangle="658, 667, 259, 49" ElementType="ListItem" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aria-label='Property rating (high to low)' aria-role='menuitem' tag='BUTTON' type='button' /&gt;" Guid="0a724998-3088-4059-8a9c-79aeac0a8cc5" InformativeScreenshot="819980384532d742359df2e218f6fa51.jpg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Booking.com: Hotels in Istanbul. Book your hotel now!' /&gt;" SearchSteps="Selector" Version="V7" WaitForReadyArgument="Interactive" />
+                            <uix:TargetAnchorable BrowserURL="booking.com/searchresults.html" DesignTimeRectangle="658, 865, 259, 50" ElementType="ListItem" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aria-label='Top reviewed' aria-role='menuitem' tag='BUTTON' type='button' /&gt;" Guid="5c291107-0705-415b-b73a-22c6e25e63e6" InformativeScreenshot="1caed7d2e975f7a9a7be99855823c562.jpg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Booking.com: Hotels in Istanbul. Book your hotel now!' /&gt;" SearchSteps="Selector" Version="V7" WaitForReadyArgument="Interactive" />
                           </uix:NClick.Target>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
                         </uix:NClick>
                       </Sequence>
                     </If.Then>
                     <If.Else>
-                      <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="449.6,244.8" sap2010:WorkflowViewState.IdRef="Sequence_28">
+                      <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="449.6,24.8" sap2010:WorkflowViewState.IdRef="Sequence_28">
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -835,7 +847,7 @@
                       </Sequence>
                     </If.Else>
                   </If>
-                  <uix:NExtractDataGeneric x:TypeArguments="sd:DataTable" ContinueOnError="False" DelayBefore="3" DisplayName="Extract Table Data 'Hotel Cards'" ExtractDataSettings="&lt;Table xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xmlns:xsd='http://www.w3.org/2001/XMLSchema' Type='Structured' AddCvHeader='true' IsScrollEnabled='false'&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column0' Name='Hotel_Cards'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column1' Name='URL'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;true&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&lt;/Table&gt;" ExtractMetadata="&lt;extract&gt;&lt;row exact='1'&gt;&lt;webctrl tag='div' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='2' /&gt;&lt;/row&gt;&lt;column exact='1' name='Column0' attr='fulltext'&gt;&lt;webctrl tag='div' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='2' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;/column&gt;&lt;column exact='1' name='Column1' attr='href'&gt;&lt;webctrl tag='div' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='2' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='h3' idx='1' /&gt;&lt;webctrl tag='a' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;/column&gt;&lt;/extract&gt;" ExtractedData="[dt_HotelCards]" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="651.2,133.6" sap2010:WorkflowViewState.IdRef="NExtractDataGeneric`1_2" LimitExtractionTo="None" MaximumResults="0" ScopeIdentifier="e9382bf0-5943-4209-8d57-c2e34f5f8d57" Version="V5">
+                  <uix:NExtractDataGeneric x:TypeArguments="sd:DataTable" ContinueOnError="False" DelayBefore="3" DisplayName="Extract Table Data 'Hotel Cards'" ExtractDataSettings="&lt;Table xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xmlns:xsd='http://www.w3.org/2001/XMLSchema' Type='Structured' AddCvHeader='true' IsScrollEnabled='false'&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column0' Name='Hotel_Cards'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column1' Name='URL'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;true&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&lt;/Table&gt;" ExtractMetadata="&lt;extract&gt;&lt;row exact='1'&gt;&lt;webctrl tag='div' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='2' /&gt;&lt;/row&gt;&lt;column exact='1' name='Column0' attr='fulltext'&gt;&lt;webctrl tag='div' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='2' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;/column&gt;&lt;column exact='1' name='Column1' attr='href'&gt;&lt;webctrl tag='div' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='2' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='h3' idx='1' /&gt;&lt;webctrl tag='a' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;/column&gt;&lt;/extract&gt;" ExtractedData="[dt_HotelCards]" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="451.2,48" sap2010:WorkflowViewState.IdRef="NExtractDataGeneric`1_2" LimitExtractionTo="None" MaximumResults="0" ScopeIdentifier="e9382bf0-5943-4209-8d57-c2e34f5f8d57" Version="V5">
                     <uix:NExtractDataGeneric.Target>
                       <uix:TargetAnchorable BrowserURL="https://www.booking.com/searchresults.html?label=en-eg-booking-desktop-jIVbo8NISV18Aj6DwkF0twS652828998457%3Apl%3Ata%3Ap1%3Ap2%3Aac%3Aap%3Aneg%3Afi%3Atikwd-65526620%3Alp9073644%3Ali%3Adec%3Adm&amp;aid=2311236&amp;ss=Istanbul&amp;ssne=Cairo&amp;ssne_untouched=Cairo&amp;lang=en-us&amp;sb=1&amp;src_elem=sb&amp;dest_id=-755070&amp;dest_type=city&amp;ac_position=0&amp;ac_click_type=b&amp;ac_langcode=xu&amp;ac_suggestion_list_length=5&amp;search_selected=true&amp;search_pageview_id=ec733c1edec80d8c5b9bd6e2d3975a1b&amp;checkin=2027-01-02&amp;checkout=2027-01-06&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0&amp;order=class" DesignTimeRectangle="624, 284, 1019, 9222" ElementType="List" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aria-role='list' tag='DIV' /&gt;" Guid="d7626d68-3df4-4730-be5e-36de6c5b91d4" InformativeScreenshot="7e7faf186a9c6576a257c6bcecf077ad.jpg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Booking.com: Hotels in Istanbul. Book your hotel now!' /&gt;" SearchSteps="Selector" Version="V7" WaitForReadyArgument="Interactive" />
                     </uix:NExtractDataGeneric.Target>
@@ -865,12 +877,12 @@
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                <x:Boolean x:Key="IsPinned">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
           </uix:NApplicationCard>
-          <ui:LogMessage DisplayName="Log Message -&quot;Extraction started&quot;" sap:VirtualizedContainerService.HintSize="686.4,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_5" Message="[&quot;Extracting info started...&quot;]" />
-          <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[dt_HotelCards]" DisplayName="For Each hotel card in Data Table" sap:VirtualizedContainerService.HintSize="686.4,56.8" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
+          <ui:LogMessage DisplayName="Log Message -&quot;Extraction started&quot;" sap:VirtualizedContainerService.HintSize="486.4,56.8" sap2010:WorkflowViewState.IdRef="LogMessage_5" Message="[&quot;Extracting info started...&quot;]" />
+          <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[dt_HotelCards]" DisplayName="For Each hotel card in Data Table" sap:VirtualizedContainerService.HintSize="486.4,56.8" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
             <ui:ForEachRow.Body>
               <ActivityAction x:TypeArguments="sd:DataRow">
                 <ActivityAction.Argument>
@@ -968,7 +980,7 @@
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
           </ui:ForEachRow>
-          <If Condition="[File.Exists(in_HotelsInfoFilePath)]" DisplayName="If-check if hotels info file is exists" sap:VirtualizedContainerService.HintSize="686.4,56.8" sap2010:WorkflowViewState.IdRef="If_11">
+          <If Condition="[File.Exists(in_HotelsInfoFilePath)]" DisplayName="If-check if hotels info file is exists" sap:VirtualizedContainerService.HintSize="486.4,56.8" sap2010:WorkflowViewState.IdRef="If_11">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -995,7 +1007,7 @@
               </Sequence>
             </If.Else>
           </If>
-          <ui:WriteRange StartingCell="{x:Null}" DataTable="[out_dt_HotelInfo]" DisplayName="Write Hotel Info Workbook" sap:VirtualizedContainerService.HintSize="686.4,278.4" sap2010:WorkflowViewState.IdRef="WriteRange_1" SheetName="Info" WorkbookPath="[in_HotelsInfoFilePath]">
+          <ui:WriteRange StartingCell="{x:Null}" DataTable="[out_dt_HotelInfo]" DisplayName="Write Hotel Info Workbook" sap:VirtualizedContainerService.HintSize="486.4,56.8" sap2010:WorkflowViewState.IdRef="WriteRange_1" SheetName="Info" WorkbookPath="[in_HotelsInfoFilePath]">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -1003,7 +1015,7 @@
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
           </ui:WriteRange>
-          <ui:LogMessage DisplayName="Log Message -&quot;Extraction finished and file saved&quot;" sap:VirtualizedContainerService.HintSize="686.4,48" sap2010:WorkflowViewState.IdRef="LogMessage_6" Message="[&quot;Extracting info finished and file saved at: &quot; + in_HotelsInfoFilePath]">
+          <ui:LogMessage DisplayName="Log Message -&quot;Extraction finished and file saved&quot;" sap:VirtualizedContainerService.HintSize="486.4,48" sap2010:WorkflowViewState.IdRef="LogMessage_6" Message="[&quot;Extracting info finished and file saved at: &quot; + in_HotelsInfoFilePath]">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsPinned">False</x:Boolean>
@@ -1019,7 +1031,7 @@
             <ActivityAction.Argument>
               <DelegateInArgument x:TypeArguments="ui:BusinessRuleException" Name="BRE" />
             </ActivityAction.Argument>
-            <Sequence DisplayName="Rejected" sap:VirtualizedContainerService.HintSize="720,282.4" sap2010:WorkflowViewState.IdRef="Sequence_6">
+            <Sequence DisplayName="Rejected" sap:VirtualizedContainerService.HintSize="520,24.8" sap2010:WorkflowViewState.IdRef="Sequence_6">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -1035,7 +1047,7 @@
             <ActivityAction.Argument>
               <DelegateInArgument x:TypeArguments="s:Exception" Name="SE" />
             </ActivityAction.Argument>
-            <Sequence DisplayName="Failed" sap:VirtualizedContainerService.HintSize="720,282.4" sap2010:WorkflowViewState.IdRef="Sequence_7">
+            <Sequence DisplayName="Failed" sap:VirtualizedContainerService.HintSize="520,24.8" sap2010:WorkflowViewState.IdRef="Sequence_7">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -1048,7 +1060,7 @@
         </Catch>
       </TryCatch.Catches>
       <TryCatch.Finally>
-        <Sequence DisplayName="Finally" sap:VirtualizedContainerService.HintSize="720,24.8" sap2010:WorkflowViewState.IdRef="Sequence_8">
+        <Sequence DisplayName="Finally" sap:VirtualizedContainerService.HintSize="520,24.8" sap2010:WorkflowViewState.IdRef="Sequence_8">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">False</x:Boolean>
