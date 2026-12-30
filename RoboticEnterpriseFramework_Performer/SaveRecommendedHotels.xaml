@@ -106,7 +106,7 @@
       <AssemblyReference>UiPath.CodedWorkflows</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="SaveRecommendedHotels" sap:VirtualizedContainerService.HintSize="947.6,1100.8" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence sap2010:Annotation.AnnotationText="Saves the three recommended hotels (name, price, review score, number of reviews, address) to RecommendedHotels.xlsx in the request's folder. Creates the folder if needed, replaces an old file, and returns the file path." DisplayName="SaveRecommendedHotels" sap:VirtualizedContainerService.HintSize="966,1145.6" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="sd:DataTable" Name="dtReport" />
       <Variable x:TypeArguments="upr:ILocalResource" Name="folder">
@@ -121,6 +121,7 @@
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
     <ui:CreateDirectory ContinueOnError="{x:Null}" DisplayName="Create Folder" sap:VirtualizedContainerService.HintSize="451.2,122.4" sap2010:WorkflowViewState.IdRef="CreateDirectory_1" Output="[folder]" Path="[in_OutputFolder]" />

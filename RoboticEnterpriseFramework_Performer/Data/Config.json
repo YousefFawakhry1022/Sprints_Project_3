@@ -12,7 +12,7 @@
     "SmtpServer": "smtp.gmail.com",
     "SmtpPort": 587,
     "EmailCredentialAsset": "Credentials",
-    "OrchestratorFolder": "sprints_Project_3",
+    "OrchestratorFolder": "Shared",
     "OrchestratorQueue": "Reservations",
     "DateFormat" : "dd-MM-yyyy"
   },

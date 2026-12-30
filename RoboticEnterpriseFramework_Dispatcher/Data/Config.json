@@ -1,7 +1,7 @@
 {
   "Settings": {
     "logF_BusinessProcessName": "Framework",
-    "OrchestratorFolderName" : "Sprint_Project_3",
+    "OrchestratorFolderName" : "Shared",
     "OrchestratorQueueName" : "Reservations",
     "OrchestratorAssetName" : "Credentials",
     "SMTPServer" : "smtp.gmail.com",
