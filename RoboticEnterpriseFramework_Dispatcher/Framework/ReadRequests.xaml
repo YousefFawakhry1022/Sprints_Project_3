@@ -86,10 +86,11 @@
       <AssemblyReference>UiPath.Platform</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="ReadRequests" sap:VirtualizedContainerService.HintSize="1006.8000000000001,1315.2" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence sap2010:Annotation.AnnotationText="Reads the travel requests from Excel and formats dates as dd-MM-yyyy." DisplayName="ReadRequests" sap:VirtualizedContainerService.HintSize="1006.8000000000001,1346.4" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
     <ui:ReadRange AddHeaders="True" DataTable="[out_dt_Requests]" DisplayName="Read Range Workbook" sap:VirtualizedContainerService.HintSize="486.4,226.4" sap2010:WorkflowViewState.IdRef="ReadRange_1" SheetName="Sheet1" WorkbookPathResource="[LocalResource.FromPath(in_FilePath)]">
@@ -99,7 +100,8 @@
         </InArgument>
       </ui:ReadRange.Range>
     </ui:ReadRange>
-    <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[out_dt_Requests]" DisplayName="For Each Row in Data Table" sap:VirtualizedContainerService.HintSize="486.4,1065.6" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
+    <ui:LogMessage DisplayName="Log Loaded Requests" Level="Info" Message="[&quot;Loaded &quot; + out_dt_Requests.Rows.Count.ToString + &quot; travel requests from Excel.&quot;]" />
+    <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[out_dt_Requests]" DisplayName="For each request" sap:VirtualizedContainerService.HintSize="486.4,1065.6" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
       <ui:ForEachRow.Body>
         <ActivityAction x:TypeArguments="sd:DataRow">
           <ActivityAction.Argument>
@@ -111,15 +113,15 @@
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <If Condition="[TypeOf CurrentRow(&quot;Check-in&quot;) Is DateTime]" sap:VirtualizedContainerService.HintSize="451.2,420.8" sap2010:WorkflowViewState.IdRef="If_1">
+            <If Condition="[TypeOf CurrentRow(&quot;Check-in&quot;) Is DateTime]" DisplayName="Is check-in a date" sap:VirtualizedContainerService.HintSize="451.2,420.8" sap2010:WorkflowViewState.IdRef="If_1">
               <If.Then>
-                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,225.6" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                <Sequence DisplayName="Format check-in" sap:VirtualizedContainerService.HintSize="449.6,225.60000000000002" sap2010:WorkflowViewState.IdRef="Sequence_3">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <Assign sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="Assign_1">
+                  <Assign DisplayName="Set check-in text" sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="Assign_1">
                     <Assign.To>
                       <OutArgument x:TypeArguments="x:Object">[CurrentRow("Check-in")]</OutArgument>
                     </Assign.To>
@@ -139,15 +141,15 @@
                 </Sequence>
               </If.Else>
             </If>
-            <If Condition="[TypeOf CurrentRow(&quot;Check-out&quot;) Is DateTime]" sap:VirtualizedContainerService.HintSize="451.2,412" sap2010:WorkflowViewState.IdRef="If_2">
+            <If Condition="[TypeOf CurrentRow(&quot;Check-out&quot;) Is DateTime]" DisplayName="Format check-out" sap:VirtualizedContainerService.HintSize="451.2,412" sap2010:WorkflowViewState.IdRef="If_2">
               <If.Then>
-                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,225.6" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                <Sequence DisplayName="Format check-out" sap:VirtualizedContainerService.HintSize="449.6,225.6" sap2010:WorkflowViewState.IdRef="Sequence_4">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <Assign sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="Assign_2">
+                  <Assign DisplayName="Set check-out text" sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="Assign_2">
                     <Assign.To>
                       <OutArgument x:TypeArguments="x:Object">[CurrentRow("Check-out")]</OutArgument>
                     </Assign.To>
