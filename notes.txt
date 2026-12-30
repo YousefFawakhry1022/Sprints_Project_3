@@ -1,0 +1,1 @@
+Rooms + and - buttons use idx 5 and 6 : we tried another selectors without idx and all failed so we used it forced
