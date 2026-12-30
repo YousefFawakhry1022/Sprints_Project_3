@@ -1,9 +1,30 @@
 <Activity mc:Ignorable="sap sap2010" x:Class="CreateInvoice" this:CreateInvoice.io_invoiceNumber="0" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd2="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:upr="clr-namespace:UiPath.Platform.ResourceHandling;assembly=UiPath.Platform" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
-    <x:Property Name="in_FilePath" Type="InArgument(x:String)" />
-    <x:Property Name="in_SelectedHotel" Type="InArgument(sd:DataRow)" />
-    <x:Property Name="io_invoiceNumber" Type="InArgument(x:Int32)" />
-    <x:Property Name="in_TransactionItem" Type="InArgument(ui:QueueItem)" />
+    <x:Property Name="in_WiseUrl" Type="InArgument(x:String)">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
+    <x:Property Name="in_FilePath" Type="InArgument(x:String)">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
+    <x:Property Name="in_SelectedHotel" Type="InArgument(sd:DataRow)">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
+    <x:Property Name="io_invoiceNumber" Type="InArgument(x:Int32)">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
+    <x:Property Name="in_TransactionItem" Type="InArgument(ui:QueueItem)">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
   </x:Members>
   <VisualBasic.Settings>
     <x:Null />
@@ -278,7 +299,7 @@
             </uix:NClick>
             <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Due Day'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="652,194" sap2010:WorkflowViewState.IdRef="NClick_39" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="dd57f97b-0510-45bf-a913-0e56b145c738" Version="V5">
               <uix:NClick.Target>
-                <uix:TargetAnchorable BrowserURL="wise.com/us/invoice-generator" ContentHash="lpeY0L35H0uCcJIo_Z8eDg" DesignTimeRectangle="1259, 867, 40, 40" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="[String.Format(&quot;&lt;webctrl tag='TABLE' /&gt;&lt;webctrl tag='BUTTON' aaname='{0}' /&gt;&quot;, DateTime.ParseExact(in_TransactionItem.SpecificContent(&quot;Check-out&quot;).ToString, &quot;dd-MM-yyyy&quot;, System.Globalization.CultureInfo.InvariantCulture).ToString(&quot;%d&quot;))]" Guid="3c46bee0-e3af-41f7-9fd9-d8d6d2f0cd14" InformativeScreenshot="d991ef0461cafe031c1f96115524315f.jpg" Reference="fjhNRIC8ZkqXQlvvGbQHvA/5atfA8n1yk244mMxeZSxrw" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Free Invoice Generator | How to Create an Invoice Online - Wise' /&gt;" SearchSteps="Selector" Version="V7" WaitForReadyArgument="Interactive" />
+                <uix:TargetAnchorable BrowserURL="wise.com/us/invoice-generator" ContentHash="bF4SDmr9kUi77iQ9p3mbjw" DesignTimeRectangle="1259, 867, 40, 40" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="[String.Format(&quot;&lt;webctrl tag='TABLE' /&gt;&lt;webctrl tag='BUTTON' aaname='{0}' /&gt;&quot;, DateTime.ParseExact(in_TransactionItem.SpecificContent(&quot;Check-out&quot;).ToString, &quot;dd-MM-yyyy&quot;, System.Globalization.CultureInfo.InvariantCulture).ToString(&quot;%d&quot;))]" Guid="3c46bee0-e3af-41f7-9fd9-d8d6d2f0cd14" InformativeScreenshot="d991ef0461cafe031c1f96115524315f.jpg" Reference="fjhNRIC8ZkqXQlvvGbQHvA/5atfA8n1yk244mMxeZSxrw" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Free Invoice Generator | How to Create an Invoice Online - Wise' /&gt;" SearchSteps="Selector" Version="V7" WaitForReadyArgument="Interactive" />
               </uix:NClick.Target>
             </uix:NClick>
             <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'Item description'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="652,246" sap2010:WorkflowViewState.IdRef="NTypeInto_7" InteractionMode="SameAsCard" ScopeIdentifier="dd57f97b-0510-45bf-a913-0e56b145c738" Text="[$&quot;Your request no. {in_TransactionItem.SpecificContent(&quot;Request ID&quot;)} is processed for {in_SelectedHotel(&quot;Name&quot;)}, {in_SelectedHotel(&quot;Address&quot;)}&quot;]" Version="V5">
@@ -400,7 +421,7 @@
         </ActivityFunc>
       </uix:NApplicationCard.OCREngine>
       <uix:NApplicationCard.TargetApp>
-        <uix:TargetApp Area="-8, -8, 1936, 1048" BrowserType="Chrome" ContentHash="hB2qA2QxpE6TUQ0D6OmvxQ" IconBase64="iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAGmSURBVFhHxZehT8NAFMbP4ZAoQkgmSOYIZoplhgQIhuBmCGAIExVLpjAkSLCAKgIPHlGH5w9AU1T/hJJvy5H2e/e662604meub+/9+l3b7IwxxsTf0WacRkn8E2VxGuX/zXMavWImZs+GNzSYyKYSUxt5sSkS41hskqxtgbxS4OKpn6/tmKWwdbgq+s8VAPghN1uE88e+6O0lcP1+Ipotwv3nmejtJQB6p+ulZkgFaxobuyuleqxxz1oCnMLgqiNqivC2jV72RI3FSwBwCpDiGsCyQIsfeAtwYy3W/UnXq87iLcAJaNtQJ37gJTC865WaYsjD16Wo45RAVfxgrgDeXx6uNa0bP6gUuP0YijtC9EjEUoy4bvxAFcBdckMX9gs3fjsS11zbxKgCPsOB3Q6OX3tIGafA8c22GOSiuMf89UMi3NeFU6Au2OvicMhwjcZSBAajTkngYNIVNRrBAnjQeGu0z7SLYAGOX/vjoREswJ/oOvGDIAG8giHxgyCB0PhBkEBo/CBIYBmYlo5lfyCBhBebAsfC9g6nmFk8ITd2SJ3dbGKH/wLlbGPqMLIfRgAAAABJRU5ErkJggg==" InformativeScreenshot="0d5e7786b481fe427239ee21a9537379.jpg" Reference="fjhNRIC8ZkqXQlvvGbQHvA/HdyZVlaM106J2t8ZqaR4Gw" Selector="&lt;html app='chrome.exe' title='Free Invoice Generator | How to Create an Invoice Online - Wise' /&gt;" Url="https://wise.com/us/invoice-generator/" Version="V3">
+        <uix:TargetApp Area="-8, -8, 1936, 1048" BrowserType="Chrome" ContentHash="PFG1RygkLk6aB9Ieh_qgRQ" IconBase64="iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAGmSURBVFhHxZehT8NAFMbP4ZAoQkgmSOYIZoplhgQIhuBmCGAIExVLpjAkSLCAKgIPHlGH5w9AU1T/hJJvy5H2e/e662604meub+/9+l3b7IwxxsTf0WacRkn8E2VxGuX/zXMavWImZs+GNzSYyKYSUxt5sSkS41hskqxtgbxS4OKpn6/tmKWwdbgq+s8VAPghN1uE88e+6O0lcP1+Ipotwv3nmejtJQB6p+ulZkgFaxobuyuleqxxz1oCnMLgqiNqivC2jV72RI3FSwBwCpDiGsCyQIsfeAtwYy3W/UnXq87iLcAJaNtQJ37gJTC865WaYsjD16Wo45RAVfxgrgDeXx6uNa0bP6gUuP0YijtC9EjEUoy4bvxAFcBdckMX9gs3fjsS11zbxKgCPsOB3Q6OX3tIGafA8c22GOSiuMf89UMi3NeFU6Au2OvicMhwjcZSBAajTkngYNIVNRrBAnjQeGu0z7SLYAGOX/vjoREswJ/oOvGDIAG8giHxgyCB0PhBkEBo/CBIYBmYlo5lfyCBhBebAsfC9g6nmFk8ITd2SJ3dbGKH/wLlbGPqMLIfRgAAAABJRU5ErkJggg==" InformativeScreenshot="0d5e7786b481fe427239ee21a9537379.jpg" Reference="fjhNRIC8ZkqXQlvvGbQHvA/HdyZVlaM106J2t8ZqaR4Gw" Selector="&lt;html app='chrome.exe' title='Free Invoice Generator | How to Create an Invoice Online - Wise' /&gt;" Url="[in_WiseUrl]" Version="V3">
           <uix:TargetApp.SapInfo>
             <uix:SAPElementInfo IsSapSubsystem="False" WebAutomationFramework="Default" />
           </uix:TargetApp.SapInfo>
