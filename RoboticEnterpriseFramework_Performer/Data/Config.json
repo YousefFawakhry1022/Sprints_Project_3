@@ -11,7 +11,7 @@
     "InvoiceFileName": "Invoice.pdf",
     "SmtpServer": "smtp.gmail.com",
     "SmtpPort": 587,
-    "EmailCredentialAsset": "HotelInvoices_Email",
+    "EmailCredentialAsset": "Credentials",
     "OrchestratorFolder": "sprints_Project_3",
     "OrchestratorQueue": "Reservations",
     "DateFormat" : "dd-MM-yyyy"
