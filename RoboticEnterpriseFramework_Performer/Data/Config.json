@@ -3,7 +3,6 @@
     "logF_BusinessProcessName": "HotelInvoices_Performer",
     "BookingUrl": "https://www.booking.com/index.en-gb.html?selected_currency=EGP",
     "InvoiceUrl": "https://wise.com/us/invoice-generator/",
-    "WiseUrl" : "https://wise.com/us/invoice-generator/",
     "DataFolder" : "Data",
     "OutputFolder": "Output",
     "RequestFolderPrefix": "Request No ",

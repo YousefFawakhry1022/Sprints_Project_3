@@ -195,6 +195,7 @@
     <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="450,175" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Request &quot; + in_TransactionItem.Reference + &quot;: hotels saved to &quot; + strHotelsFile]" />
     <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="CreateInvoice - Invoke Workflow File (CreateInvoice.xaml)" sap:VirtualizedContainerService.HintSize="450,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_10" UnSafe="False" WorkflowFileName="CreateInvoice.xaml">
       <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="in_WiseUrl">[in_Config("WiseUrl").ToString]</InArgument>
         <InArgument x:TypeArguments="x:String" x:Key="in_FilePath">[Path.Combine(in_Config("DataFolder").ToString, in_Config("OutputFolder").ToString,in_Config("RequestFolderPrefix").ToString + in_TransactionItem.SpecificContent("Request ID").ToString)]</InArgument>
         <InArgument x:TypeArguments="sd:DataRow" x:Key="in_SelectedHotel">[dtTopHotels(0)]</InArgument>
         <InArgument x:TypeArguments="x:Int32" x:Key="io_invoiceNumber">[io_invoiceNumber]</InArgument>
