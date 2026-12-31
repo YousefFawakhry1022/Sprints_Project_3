@@ -5,7 +5,7 @@
         <RequiredArgumentAttribute />
       </x:Property.Attributes>
     </x:Property>
-    <x:Property Name="in_FilePath" Type="InArgument(x:String)">
+    <x:Property Name="in_FolderPath" Type="InArgument(x:String)">
       <x:Property.Attributes>
         <RequiredArgumentAttribute />
       </x:Property.Attributes>
@@ -142,7 +142,7 @@
       <AssemblyReference>System.Data.SqlClient</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence sap2010:Annotation.AnnotationText="Creates the invoice for the first recommended hotel on Wise and saves it as Invoice.pdf in the request's folder." DisplayName="CreateInvoice" sap:VirtualizedContainerService.HintSize="1291,7207" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence sap2010:Annotation.AnnotationText="Creates the invoice for the first recommended hotel on Wise and saves it as Invoice.pdf in the request's folder." DisplayName="CreateInvoice" sap:VirtualizedContainerService.HintSize="1291,8304" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -150,14 +150,16 @@
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
     <ui:LogMessage DisplayName="Start of Creating Invoice" sap:VirtualizedContainerService.HintSize="688,175" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[$&quot;Started Creating an Invoice for Request {in_TransactionItem.SpecificContent(&quot;Request ID&quot;)}&quot;]" />
-    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Go to Wise Website Window" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="688,6812" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" ScopeGuid="dd57f97b-0510-45bf-a913-0e56b145c738" Version="V2">
+    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Go to Wise Website Window" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="688,7909" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" ScopeGuid="dd57f97b-0510-45bf-a913-0e56b145c738" Version="V2">
       <uix:NApplicationCard.Body>
         <ActivityAction x:TypeArguments="x:Object">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="686,6608" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="686,7705" sap2010:WorkflowViewState.IdRef="Sequence_2">
             <Sequence.Variables>
+              <Variable x:TypeArguments="x:Boolean" Name="fileExists" />
+              <Variable x:TypeArguments="x:String" Name="pdfFilePath" />
               <Variable x:TypeArguments="upr:ILocalResource" Name="downloaded_PDF" />
             </Sequence.Variables>
             <sap:WorkflowViewStateService.ViewState>
@@ -261,7 +263,6 @@
                 <uix:TargetAnchorable BrowserURL="wise.com/us/invoice-generator" ContentHash="NLRYxl8oCEmI_xlj-vINcQ" DesignTimeRectangle="1247, 712, 79, 29" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="[String.Format(&quot;&lt;webctrl tag='TABLE' /&gt;&lt;webctrl tag='BUTTON' innertext='{0}' /&gt;&quot;, DateTime.ParseExact(in_TransactionItem.SpecificContent(&quot;Check-in&quot;).ToString, &quot;dd-MM-yyyy&quot;, System.Globalization.CultureInfo.InvariantCulture).ToString(&quot;MMM&quot;))]" Guid="b86bb6d2-82ae-4c43-93cd-b806269f7897" InformativeScreenshot="ecb0407a49153f27c4f201cc5a3743b8.jpg" Reference="fjhNRIC8ZkqXQlvvGbQHvA/gVjawE-HYkO4BGtt7kTjLA" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Free Invoice Generator | How to Create an Invoice Online - Wise' /&gt;" SearchSteps="Selector" Version="V7" WaitForReadyArgument="Interactive" />
               </uix:NClick.Target>
             </uix:NClick>
-            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="652,175" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="[DateTime.ParseExact(in_TransactionItem.SpecificContent(&quot;Check-in&quot;).ToString, &quot;dd-MM-yyyy&quot;, System.Globalization.CultureInfo.InvariantCulture).ToString(&quot;dd&quot;)]" />
             <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Invoice Day'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="652,194" sap2010:WorkflowViewState.IdRef="NClick_49" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="dd57f97b-0510-45bf-a913-0e56b145c738" Version="V5">
               <uix:NClick.Target>
                 <uix:TargetAnchorable BrowserURL="wise.com/us/invoice-generator" DesignTimeRectangle="1065, 566, 40, 40" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="[String.Format( &quot;&lt;webctrl tag='TABLE' /&gt;&lt;webctrl tag='BUTTON' aaname='{0}' /&gt;&quot;,DateTime.ParseExact(in_TransactionItem.SpecificContent(&quot;Check-in&quot;).ToString, &quot;dd-MM-yyyy&quot;, System.Globalization.CultureInfo.InvariantCulture).ToString(&quot;%d&quot;))]" FuzzyAccuracy="1" FuzzySelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl type='button' casesensitive:type='false' tag='BUTTON' casesensitive:tag='false' aaname='21' casesensitive:aaname='false' /&gt;" Guid="2ddc160c-5ab4-4fbb-9abd-8fa45bc15479" InformativeScreenshot="be69e00dcce1ab034ea1814e06dace21.jpg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Free Invoice Generator | How to Create an Invoice Online - Wise' /&gt;" SearchSteps="Selector" Version="V7" WaitForReadyArgument="Interactive" />
@@ -367,6 +368,40 @@
                 </ActivityAction>
               </ui:GetLastDownloadedFile.Body>
             </ui:GetLastDownloadedFile>
+            <Assign DisplayName="Add the ful file path" sap:VirtualizedContainerService.HintSize="652,175" sap2010:WorkflowViewState.IdRef="Assign_1">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[pdfFilePath]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">[Path.Combine(Environment.CurrentDirectory, in_FolderPath, "Invoice.pdf")]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <ui:FileExistsX DisplayName="File Exists" Exists="[fileExists]" sap:VirtualizedContainerService.HintSize="652,175" sap2010:WorkflowViewState.IdRef="FileExistsX_4" Path="[pdfFilePath]" />
+            <If Condition="[fileExists]" DisplayName="Check if Invoice PDF was Downloaded Before" sap:VirtualizedContainerService.HintSize="652,922" sap2010:WorkflowViewState.IdRef="If_1">
+              <If.Then>
+                <Sequence DisplayName="File Exists" sap:VirtualizedContainerService.HintSize="450,525" sap2010:WorkflowViewState.IdRef="Sequence_11">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:LogMessage DisplayName="Give a Warning About the File Existance" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Warn" Message="[&quot;Invoice PDF File Already Exists&#xD;&#xA;Started Deleting the file.........&quot;]" />
+                  <ui:DeleteFileX DisplayName="Remove Old PDF" sap:VirtualizedContainerService.HintSize="416,124" sap2010:WorkflowViewState.IdRef="DeleteFileX_1" Path="[pdfFilePath]" />
+                  <ui:LogMessage DisplayName="Log the success of deleting the old PDF" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Info" Message="[&quot;Succesfully Deleted the old Invoice PDF file&quot;]" />
+                </Sequence>
+              </If.Then>
+              <If.Else>
+                <Sequence DisplayName="File Does Not Exist" sap:VirtualizedContainerService.HintSize="450,226" sap2010:WorkflowViewState.IdRef="Sequence_12">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:LogMessage DisplayName="Inform that the file does not exist" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="LogMessage_7" Level="Info" Message="[&quot;The Invoice PDF was not created before.&quot;]" />
+                </Sequence>
+              </If.Else>
+            </If>
             <uix:NCheckState DisplayName="Check if &quot;Save As&quot; Window Appears" HealingAgentBehavior="Disabled" sap:VirtualizedContainerService.HintSize="652,1317" sap2010:WorkflowViewState.IdRef="NCheckState_1" ScopeIdentifier="dd57f97b-0510-45bf-a913-0e56b145c738" Version="V5">
               <uix:NCheckState.IfExists>
                 <Sequence DisplayName="If Appears" sap:VirtualizedContainerService.HintSize="650,737" sap2010:WorkflowViewState.IdRef="Sequence_8">
@@ -380,7 +415,7 @@
                       <uix:TargetAnchorable BrowserURL="wise.com/us/invoice-generator" ContentHash="CwXc19nD6kawsQNDswEnTQ" DesignTimeRectangle="0, 0, 960, 540" ElementType="Container" ElementVisibilityArgument="Interactive" Guid="36414d15-4dca-4462-8074-2e0767da2b77" InformativeScreenshot="997f897efd147e0d8994aa685eb6733f.jpg" Reference="fjhNRIC8ZkqXQlvvGbQHvA/dvS9NNjhVkaxwmAVcGDafw" ScopeSelectorArgument="&lt;wnd app='chrome.exe' title='Save As' /&gt;" SearchSteps="Selector" Version="V7" WaitForReadyArgument="Interactive" />
                     </uix:NWindowOperation.Target>
                   </uix:NWindowOperation>
-                  <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'Directory'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="616,246" sap2010:WorkflowViewState.IdRef="NTypeInto_11" InteractionMode="HardwareEvents" ScopeIdentifier="dd57f97b-0510-45bf-a913-0e56b145c738" Text="[Path.Combine(Environment.CurrentDirectory, in_FilePath, &quot;Invoice.pdf&quot;)]" Version="V5">
+                  <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'Directory'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="616,246" sap2010:WorkflowViewState.IdRef="NTypeInto_11" InteractionMode="HardwareEvents" ScopeIdentifier="dd57f97b-0510-45bf-a913-0e56b145c738" Text="[pdfFilePath]" Version="V5">
                     <uix:NTypeInto.Target>
                       <uix:TargetAnchorable BrowserURL="wise.com/us/invoice-generator" DesignTimeRectangle="136, 389, 791, 17" ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;wnd aaname='Explorer Pane' cls='DirectUIHWND' /&gt;&lt;wnd aaname='File name:' cls='ComboBox' /&gt;&lt;wnd aaname='File name:' /&gt;" Guid="33b915df-b7b0-428d-90ff-73b61fef53fd" InformativeScreenshot="8e051ec07dbd9a471ca89c83bd6c3e28.jpg" ScopeSelectorArgument="&lt;wnd app='chrome.exe' cls='#32770' title='Save As' /&gt;" SearchSteps="Selector" Version="V7" WaitForReadyArgument="Interactive" />
                     </uix:NTypeInto.Target>
@@ -399,7 +434,7 @@
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <ui:MoveFile ContinueOnError="{x:Null}" DestinationResource="{x:Null}" PathResource="{x:Null}" Destination="[Path.combine(in_FilePath, &quot;Invoice.pdf&quot;)]" DisplayName="Move File" sap:VirtualizedContainerService.HintSize="616,184" sap2010:WorkflowViewState.IdRef="MoveFile_2" Overwrite="True" Path="[downloaded_PDF.LocalPath]" />
+                  <ui:MoveFile ContinueOnError="{x:Null}" DestinationResource="{x:Null}" PathResource="{x:Null}" Destination="[in_FolderPath]" DisplayName="Move File" sap:VirtualizedContainerService.HintSize="616,184" sap2010:WorkflowViewState.IdRef="MoveFile_2" Overwrite="True" Path="[downloaded_PDF.LocalPath]" />
                 </Sequence>
               </uix:NCheckState.IfNotExists>
               <uix:NCheckState.Target>
