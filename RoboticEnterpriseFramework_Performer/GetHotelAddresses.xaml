@@ -53,6 +53,7 @@
       <x:String>UiPath.UIAutomationNext.Activities.Models</x:String>
       <x:String>UiPath.UIAutomationNext.Contracts</x:String>
       <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -120,115 +121,120 @@
       <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence sap2010:Annotation.AnnotationText="Opens each selected hotel page and adds its address to the table." DisplayName="GetHotelAddresses" sap:VirtualizedContainerService.HintSize="994,2219.2" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence sap2010:Annotation.AnnotationText="Opens each selected hotel page and adds its address to the table." DisplayName="GetHotelAddresses" sap:VirtualizedContainerService.HintSize="942,1804" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="strAddress" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        <x:Boolean x:Key="IsAnnotationDocked">False</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:AddDataColumn x:TypeArguments="x:String" AllowDBNull="{x:Null}" AutoIncrement="{x:Null}" Column="{x:Null}" DefaultValue="{x:Null}" Unique="{x:Null}" ColumnName="Address" DataTable="[io_dtHotels]" DisplayName="Add Data Column" sap:VirtualizedContainerService.HintSize="721.6,220" sap2010:WorkflowViewState.IdRef="AddDataColumn`1_2" MaxLength="-1" />
-    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="[UiPath.UIAutomationNext.Enums.NAppCloseMode.Never]" DisplayName="Edge Booking.com  Official site  The best hot" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="721.6,1976" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" OpenMode="[UiPath.UIAutomationNext.Enums.NAppOpenMode.IfNotOpen]" ScopeGuid="ab363b7d-43d7-4c0f-90bc-99e3d0b2037a" Version="V2">
+    <ui:AddDataColumn x:TypeArguments="x:String" AllowDBNull="{x:Null}" AutoIncrement="{x:Null}" Column="{x:Null}" DefaultValue="{x:Null}" Unique="{x:Null}" ColumnName="Address" DataTable="[io_dtHotels]" DisplayName="Add Address column" sap:VirtualizedContainerService.HintSize="521.6,220" sap2010:WorkflowViewState.IdRef="AddDataColumn`1_2" MaxLength="-1" />
+    <uix:NApplicationCard sap2010:Annotation.AnnotationText="Uses its own Chrome window and closes it at the end." AttachMode="ByInstance" CloseMode="[UiPath.UIAutomationNext.Enums.NAppCloseMode.Always]" DisplayName="Open Booking.com window" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="521.6,1560.8" sap2010:WorkflowViewState.IdRef="NApplicationCard_3" InteractionMode="DebuggerApi" OpenMode="[UiPath.UIAutomationNext.Enums.NAppOpenMode.Always]" ScopeGuid="1c1c71e7-5ea7-4507-83f5-9fb602ec4cb1" Version="V2">
       <uix:NApplicationCard.Body>
         <ActivityAction x:TypeArguments="x:Object">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="720,1781.6" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="520,1335.2" sap2010:WorkflowViewState.IdRef="Sequence_7">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[io_dtHotels]" DisplayName="For Each Row in Data Table" sap:VirtualizedContainerService.HintSize="686.4,1721.6" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
+            <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[io_dtHotels]" DisplayName="For each selected hotel" sap:VirtualizedContainerService.HintSize="486.4,1275.2" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
               <ui:ForEachRow.Body>
                 <ActivityAction x:TypeArguments="sd:DataRow">
                   <ActivityAction.Argument>
                     <DelegateInArgument x:TypeArguments="sd:DataRow" Name="CurrentRow" />
                   </ActivityAction.Argument>
-                  <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="684.8,1548.8" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                  <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="484.8,1102.4" sap2010:WorkflowViewState.IdRef="Sequence_3">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
-                    <uix:NGoToUrl DisplayName="Go To URL - " sap:VirtualizedContainerService.HintSize="651.2,122.4" sap2010:WorkflowViewState.IdRef="NGoToUrl_1" ScopeIdentifier="ab363b7d-43d7-4c0f-90bc-99e3d0b2037a" Url="[CurrentRow(&quot;Url&quot;).ToString]" Version="V5" />
-                    <uix:NMouseScroll KeyModifiers="{x:Null}" Direction="Down" DisplayName="Mouse Scroll" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="651.2,314.4" sap2010:WorkflowViewState.IdRef="NMouseScroll_1" InteractionMode="HardwareEvents" MovementUnits="10" ScopeIdentifier="ab363b7d-43d7-4c0f-90bc-99e3d0b2037a" Version="V5">
-                      <uix:NMouseScroll.SearchedElement>
-                        <uix:SearchedElement>
-                          <uix:SearchedElement.InUiElement>
-                            <InArgument x:TypeArguments="ui:UiElement" />
-                          </uix:SearchedElement.InUiElement>
-                          <uix:SearchedElement.OutUiElement>
-                            <OutArgument x:TypeArguments="ui:UiElement" />
-                          </uix:SearchedElement.OutUiElement>
-                          <uix:SearchedElement.Target>
-                            <uix:TargetAnchorable BrowserURL="booking.com/hotel/eg/delmar-apartments.html" ContentHash="FHFVJbdCOEW4wjPnEyWPpQ" DesignTimeRectangle="365, 585, 612, 23" ElementType="Text" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl parentid='wrap-hotelpage-top' matching:parentid='fuzzy' fuzzylevel:parentid='0.0' tag='DIV' type='' class='b99b6ef58f d82ad95755 a9fad2f758' matching:class='fuzzy' fuzzylevel:class='0.0' /&gt;" Guid="0b32fd95-1a19-4670-be85-4fac7e1ab56a" InformativeScreenshot="126160c2a196ad6396336034eabd83a0.jpg" Reference="0MCvcTyvNUaRQ4TAfQ9HOQ/L8N78_WMt0asrW9Zr3corg" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Delmar Apartments, Hurghada (updated prices 2027)' /&gt;" SearchSteps="FuzzySelector" Version="V7" WaitForReadyArgument="Interactive">
-                              <uix:TargetAnchorable.Anchors>
-                                <scg:List x:TypeArguments="uix:ITarget" Capacity="4">
-                                  <uix:Target DesignTimeRectangle="365, 585, 399, 23" ElementType="Button" FuzzySelectorArgument="&lt;webctrl parentid='wrap-hotelpage-top' matching:parentid='fuzzy' fuzzylevel:parentid='0.0' tag='BUTTON' type='button' class='de576f5064' matching:class='fuzzy' fuzzylevel:class='0.0' /&gt;" Guid="92d66534-1af7-4055-84b3-e4762b74dbeb" SearchSteps="FuzzySelector" />
-                                </scg:List>
-                              </uix:TargetAnchorable.Anchors>
-                            </uix:TargetAnchorable>
-                          </uix:SearchedElement.Target>
-                          <uix:SearchedElement.Timeout>
-                            <InArgument x:TypeArguments="x:Double" />
-                          </uix:SearchedElement.Timeout>
-                        </uix:SearchedElement>
-                      </uix:NMouseScroll.SearchedElement>
-                    </uix:NMouseScroll>
-                    <uix:NCheckState DisplayName="Check App State" HealingAgentBehavior="Disabled" sap:VirtualizedContainerService.HintSize="651.2,1052" sap2010:WorkflowViewState.IdRef="NCheckState_1" ScopeIdentifier="ab363b7d-43d7-4c0f-90bc-99e3d0b2037a" Timeout="30" Version="V5">
-                      <uix:NCheckState.IfExists>
-                        <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="649.6,542.4" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                    <uix:NGoToUrl DisplayName="Open hotel page" sap:VirtualizedContainerService.HintSize="451.2,122.4" sap2010:WorkflowViewState.IdRef="NGoToUrl_1" ScopeIdentifier="1c1c71e7-5ea7-4507-83f5-9fb602ec4cb1" Url="[CurrentRow(&quot;Url&quot;).ToString]" Version="V5" />
+                    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="451.2,56.8" sap2010:WorkflowViewState.IdRef="CommentOut_2">
+                      <ui:CommentOut.Body>
+                        <Sequence DisplayName="Ignored activities" sap:VirtualizedContainerService.HintSize="649.6,365.6" sap2010:WorkflowViewState.IdRef="Sequence_9">
                           <sap:WorkflowViewStateService.ViewState>
                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                             </scg:Dictionary>
                           </sap:WorkflowViewStateService.ViewState>
-                          <uix:NGetText DisplayName="Get Text 'LA QUINTA RESORT Hurgha…'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="616,142.4" sap2010:WorkflowViewState.IdRef="NGetText_1" ScopeIdentifier="ab363b7d-43d7-4c0f-90bc-99e3d0b2037a" TextString="[strAddress]" Version="V5">
-                            <uix:NGetText.Target>
-                              <uix:TargetAnchorable BrowserURL="booking.com/hotel/eg/andalusia-blue-beach-hurghada.html" ContentHash="DFXjWIJJ6UC9sZiJQkH02g" DesignTimeRectangle="365, 585, 573, 23" ElementType="Text" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl parentid='wrap-hotelpage-top' matching:parentid='fuzzy' fuzzylevel:parentid='0.0' tag='DIV' type='' class='b99b6ef58f d82ad95755 a9fad2f758' matching:class='fuzzy' fuzzylevel:class='0.0' /&gt;" Guid="04212273-d9ef-4619-8f01-f5d48d9e10ff" InformativeScreenshot="befd6de269a87c97cbd1c81a27852a67.jpg" Reference="0MCvcTyvNUaRQ4TAfQ9HOQ/yULXrf5l0kOk5wrJ9XtDhg" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Andalusia Blue Beach Hurghada, Hurghada (updated prices 2027)' /&gt;" SearchSteps="FuzzySelector" Version="V7" WaitForReadyArgument="Interactive">
-                                <uix:TargetAnchorable.Anchors>
-                                  <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
-                                    <uix:Target DesignTimeRectangle="365, 585, 786, 23" ElementType="Button" FuzzySelectorArgument="&lt;webctrl parentid='wrap-hotelpage-top' matching:parentid='fuzzy' fuzzylevel:parentid='0.0' tag='DIV' type='' class='b99b6ef58f d82ad95755 a9fad2f758' matching:class='fuzzy' fuzzylevel:class='0.0' /&gt;" Guid="bc58b4c2-8295-42ad-a474-5f0b1b58c1d5" SearchSteps="FuzzySelector" />
-                                  </scg:List>
-                                </uix:TargetAnchorable.Anchors>
-                              </uix:TargetAnchorable>
-                            </uix:NGetText.Target>
-                          </uix:NGetText>
-                          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="616,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Address text: &quot; + strAddress]" />
-                          <Assign sap:VirtualizedContainerService.HintSize="616,165.6" sap2010:WorkflowViewState.IdRef="Assign_1">
-                            <Assign.To>
-                              <OutArgument x:TypeArguments="x:Object">[CurrentRow("Address")]</OutArgument>
-                            </Assign.To>
-                            <Assign.Value>
-                              <InArgument x:TypeArguments="x:Object">[System.Text.RegularExpressions.Regex.Replace(strAddress, "(After booking|(Excellent|Great|Good|Very good|Superb|Exceptional|Fabulous|Wonderful) location)[\s\S]*$", "").Trim]</InArgument>
-                            </Assign.Value>
-                          </Assign>
+                          <uix:NMouseScroll KeyModifiers="{x:Null}" Direction="Down" DisplayName="Mouse Scroll" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="616,305.6" sap2010:WorkflowViewState.IdRef="NMouseScroll_1" InteractionMode="HardwareEvents" MovementUnits="1" ScopeIdentifier="1c1c71e7-5ea7-4507-83f5-9fb602ec4cb1" Version="V5">
+                            <uix:NMouseScroll.SearchedElement>
+                              <uix:SearchedElement>
+                                <uix:SearchedElement.InUiElement>
+                                  <InArgument x:TypeArguments="ui:UiElement" />
+                                </uix:SearchedElement.InUiElement>
+                                <uix:SearchedElement.OutUiElement>
+                                  <OutArgument x:TypeArguments="ui:UiElement" />
+                                </uix:SearchedElement.OutUiElement>
+                                <uix:SearchedElement.Target>
+                                  <uix:TargetAnchorable BrowserURL="booking.com/hotel/eg/delmar-apartments.html" ContentHash="V8Q4K-r4xki08BldTllfHA" DesignTimeRectangle="300, 643, 571, 25" ElementType="Text" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl parentid='wrap-hotelpage-top' matching:parentid='fuzzy' fuzzylevel:parentid='0.0' tag='DIV' type='' class='b99b6ef58f d82ad95755 a9fad2f758' matching:class='fuzzy' fuzzylevel:class='0.0' /&gt;" Guid="0b32fd95-1a19-4670-be85-4fac7e1ab56a" InformativeScreenshot="b58fd2763c40012d259e8dad3de45e8d.jpg" Reference="0MCvcTyvNUaRQ4TAfQ9HOQ/L8N78_WMt0asrW9Zr3corg" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Delmar Apartments, Hurghada (updated prices 2027)' /&gt;" SearchSteps="FuzzySelector" Version="V7" WaitForReadyArgument="Interactive">
+                                    <uix:TargetAnchorable.Anchors>
+                                      <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                                        <uix:Target DesignTimeRectangle="300, 643, 335, 25" ElementType="Button" FuzzySelectorArgument="&lt;webctrl parentid='wrap-hotelpage-top' matching:parentid='fuzzy' fuzzylevel:parentid='0.0' tag='BUTTON' type='button' class='de576f5064' matching:class='fuzzy' fuzzylevel:class='0.0' /&gt;" Guid="92d66534-1af7-4055-84b3-e4762b74dbeb" SearchSteps="FuzzySelector" />
+                                      </scg:List>
+                                    </uix:TargetAnchorable.Anchors>
+                                  </uix:TargetAnchorable>
+                                </uix:SearchedElement.Target>
+                                <uix:SearchedElement.Timeout>
+                                  <InArgument x:TypeArguments="x:Double" />
+                                </uix:SearchedElement.Timeout>
+                              </uix:SearchedElement>
+                            </uix:NMouseScroll.SearchedElement>
+                          </uix:NMouseScroll>
                         </Sequence>
-                      </uix:NCheckState.IfExists>
-                      <uix:NCheckState.IfNotExists>
-                        <Sequence DisplayName="Target does not appear" sap:VirtualizedContainerService.HintSize="649.6,173.6" sap2010:WorkflowViewState.IdRef="Sequence_5">
-                          <sap:WorkflowViewStateService.ViewState>
-                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                            </scg:Dictionary>
-                          </sap:WorkflowViewStateService.ViewState>
-                          <Throw Exception="[New System.Exception(&quot;Request &quot; + in_RequestID + &quot;: address not found for &quot; + CurrentRow(&quot;Name&quot;).ToString)]" sap:VirtualizedContainerService.HintSize="616,113.6" sap2010:WorkflowViewState.IdRef="Throw_1" />
-                        </Sequence>
-                      </uix:NCheckState.IfNotExists>
-                      <uix:NCheckState.Target>
-                        <uix:TargetAnchorable BrowserURL="booking.com/hotel/eg/la-quinta-resort-with-crystal-beach.html" ContentHash="cRHHexua-EelJyBSnoQzdQ" DesignTimeRectangle="365, 585, 786, 23" ElementType="Text" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl parentid='wrap-hotelpage-top' tag='DIV' type='' /&gt;" Guid="c01d75dc-39c4-4564-8864-d8e56bc09e66" InformativeScreenshot="3d96e63227ac56ac6a359e949884a8eb.jpg" Reference="0MCvcTyvNUaRQ4TAfQ9HOQ/xcWFWZ4V8ESwZ8gSJIBk5g" ScopeSelectorArgument="&lt;html app='msedge.exe' title='La Quinta Hurghada with crystal beach, Hurghada (updated prices 2027)' /&gt;" SearchSteps="FuzzySelector" Version="V7" WaitForReadyArgument="Interactive">
+                      </ui:CommentOut.Body>
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                    </ui:CommentOut>
+                    <uix:NGetText sap2010:Annotation.AnnotationText="Reads the address from the page's structured data, so it works for every hotel." DisplayName="Read address from page" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="451.2,187.2" sap2010:WorkflowViewState.IdRef="NGetText_1" ScopeIdentifier="1c1c71e7-5ea7-4507-83f5-9fb602ec4cb1" TextString="[strAddress]" Version="V5">
+                      <uix:NGetText.Target>
+                        <uix:TargetAnchorable BrowserURL="booking.com/hotel/eg/andalusia-blue-beach-hurghada.html" ContentHash="7Iul1PUAbUSkmKy0G9qbSw" DesignTimeRectangle="300, 643, 335, 25" ElementType="Text" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl parentid='wrap-hotelpage-top' matching:parentid='fuzzy' fuzzylevel:parentid='0.0' tag='DIV' type='' class='b99b6ef58f d82ad95755 a9fad2f758' matching:class='fuzzy' fuzzylevel:class='0.0' /&gt;" Guid="04212273-d9ef-4619-8f01-f5d48d9e10ff" InformativeScreenshot="535e2ceec2e328ab6268b8777618481b.jpg" Reference="0MCvcTyvNUaRQ4TAfQ9HOQ/yULXrf5l0kOk5wrJ9XtDhg" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Andalusia Blue Beach Hurghada, Hurghada (updated prices 2027)' /&gt;" SearchSteps="FuzzySelector" Version="V7" WaitForReadyArgument="Interactive">
                           <uix:TargetAnchorable.Anchors>
                             <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
-                              <uix:Target DesignTimeRectangle="341, 540, 1248, 36" ElementType="Text" FuzzySelectorArgument="&lt;webctrl tag='H1' type='' class='ddb12f4f86 pp-header__title' matching:class='fuzzy' fuzzylevel:class='0.0' parentclass='hp__hotel-title pp-header' parentid='hp_hotel_name' /&gt;" Guid="26d0b793-3b9e-40f9-af3e-170586fb7a0e" SearchSteps="FuzzySelector" />
+                              <uix:Target DesignTimeRectangle="300, 643, 571, 25" ElementType="Button" FuzzySelectorArgument="&lt;webctrl parentid='wrap-hotelpage-top' matching:parentid='fuzzy' fuzzylevel:parentid='0.0' tag='DIV' type='' class='b99b6ef58f d82ad95755 a9fad2f758' matching:class='fuzzy' fuzzylevel:class='0.0' /&gt;" Guid="bc58b4c2-8295-42ad-a474-5f0b1b58c1d5" SearchSteps="FuzzySelector" />
                             </scg:List>
                           </uix:TargetAnchorable.Anchors>
                         </uix:TargetAnchorable>
-                      </uix:NCheckState.Target>
-                    </uix:NCheckState>
+                      </uix:NGetText.Target>
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                    </uix:NGetText>
+                    <If Condition="[String.IsNullOrWhiteSpace(strAddress)]" DisplayName="If address is missing" sap:VirtualizedContainerService.HintSize="451.2,336" sap2010:WorkflowViewState.IdRef="If_1">
+                      <If.Then>
+                        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,173.6" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <Throw DisplayName="Throw address not found" Exception="[New System.Exception(&quot;Request &quot; + in_RequestID + &quot;: address not found for &quot; + CurrentRow(&quot;Name&quot;).ToString)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_2" />
+                        </Sequence>
+                      </If.Then>
+                    </If>
+                    <Assign DisplayName="Save address in table" sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="Assign_1">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:Object">[CurrentRow("Address")]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:Object">[System.Text.RegularExpressions.Regex.Replace(strAddress, "(After booking|Subway Access|Metro access|(Excellent|Great|Good|Very good|Superb|Exceptional|Fabulous|Wonderful) location)[\s\S]*$", "").Trim]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                    <ui:LogMessage DisplayName="Log address read" sap:VirtualizedContainerService.HintSize="451.2,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Request &quot; + in_RequestID + &quot;: address read for &quot; + CurrentRow(&quot;Name&quot;).ToString]" />
                   </Sequence>
                 </ActivityAction>
               </ui:ForEachRow.Body>
@@ -244,12 +250,17 @@
         </ActivityFunc>
       </uix:NApplicationCard.OCREngine>
       <uix:NApplicationCard.TargetApp>
-        <uix:TargetApp Area="-9, -9, 1938, 1038" BrowserType="Edge" ContentHash="_owYgAVcFkqeiYW_nN-Cqw" IconBase64="iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAACJSURBVDhPY2BgYGAQCZn5n8G0gSQM1kOuZlRDsEiQhJE5E5af+L/n1F04BvEJuhCZ8+fPX6wYQxMhA9D5IJdgaCTGAJA3QHyHjAWYGvEZgI4xNJFqAMkugPFBfgfxyQ4DmAGgsADxQVEqPe0KGOM1AB3DXADTTJIByM4n6AKyMIYACZiizATLzgCArym7xJYpewAAAABJRU5ErkJggg==" InformativeScreenshot="c8e1af1c469722445f592bac21c5e157.jpg" Reference="0MCvcTyvNUaRQ4TAfQ9HOQ/2zBSibGY0Uq_nKDWGlcPUQ" Selector="&lt;html app='msedge.exe' /&gt;" Url="[in_BookingUrl]" Version="V3">
+        <uix:TargetApp Area="-9, -9, 1938, 1038" BrowserType="Chrome" ContentHash="u6XvBO8icUO8SJO0WAEu_A" IconBase64="iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAACJSURBVDhPY2BgYGAQCZn5n8G0gSQM1kOuZlRDsEiQhJE5E5af+L/n1F04BvEJuhCZ8+fPX6wYQxMhA9D5IJdgaCTGAJA3QHyHjAWYGvEZgI4xNJFqAMkugPFBfgfxyQ4DmAGgsADxQVEqPe0KGOM1AB3DXADTTJIByM4n6AKyMIYACZiizATLzgCArym7xJYpewAAAABJRU5ErkJggg==" InformativeScreenshot="d040ac2a78b551330398a95d9e3aaf5f.jpg" Reference="0MCvcTyvNUaRQ4TAfQ9HOQ/lOhAY_TXlkiUF_rSknszWw" Selector="&lt;html app='chrome.exe' title='Booking.com | Official site | The best hotels, flights, car rentals &amp;amp; accommodations' /&gt;" Url="[in_BookingUrl]" Version="V3">
           <uix:TargetApp.SapInfo>
             <uix:SAPElementInfo IsSapSubsystem="False" WebAutomationFramework="Default" />
           </uix:TargetApp.SapInfo>
         </uix:TargetApp>
       </uix:NApplicationCard.TargetApp>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
     </uix:NApplicationCard>
   </Sequence>
 </Activity>
