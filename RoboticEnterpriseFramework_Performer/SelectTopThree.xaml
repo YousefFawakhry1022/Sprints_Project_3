@@ -1,4 +1,4 @@
-﻿<Activity mc:Ignorable="sap sap2010" x:Class="SelectTopThree" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="SelectTopThree" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
     <x:Property Name="out_dtHotels" Type="OutArgument(sd:DataTable)" />
     <x:Property Name="in_RequestID" Type="InArgument(x:String)" />
@@ -103,7 +103,7 @@
       <AssemblyReference>System.Linq.Queryable</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="SelectTopThree" sap2010:Annotation.AnnotationText="Removes hotels with missing data, then picks the best three by the traveller's criteria." sap:VirtualizedContainerService.HintSize="962,1871.2" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence sap2010:Annotation.AnnotationText="Removes hotels with missing data, then picks the best three by the traveller's criteria." DisplayName="SelectTopThree" sap:VirtualizedContainerService.HintSize="994,2176.8" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="sd:DataTable" Name="dtSorted" />
       <Variable x:TypeArguments="sd:DataTable" Name="dtValid" />
@@ -114,15 +114,21 @@
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <Assign DisplayName="Keep hotels with complete data" sap2010:Annotation.AnnotationText="Keeps only the hotels that have a price, a rating and a review count." sap2010:WorkflowViewState.IdRef="Assign_4">
+    <ui:LogMessage DisplayName="Select top three hotels started" sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;Select top three hotels started&quot;]" />
+    <Assign sap2010:Annotation.AnnotationText="Keeps only the hotels that have a price, a rating and a review count." DisplayName="Keep hotels with complete data" sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="Assign_4">
       <Assign.To>
         <OutArgument x:TypeArguments="sd:DataRow[]">[arr_ValidRows]</OutArgument>
       </Assign.To>
       <Assign.Value>
-        <InArgument x:TypeArguments="sd:DataRow[]">[in_dtAllHotels.AsEnumerable().Where(Function(r) Not String.IsNullOrWhiteSpace(r(&quot;Price&quot;).ToString) AndAlso Not String.IsNullOrWhiteSpace(r(&quot;Rating&quot;).ToString) AndAlso Not String.IsNullOrWhiteSpace(r(&quot;Reviews&quot;).ToString)).ToArray()]</InArgument>
+        <InArgument x:TypeArguments="sd:DataRow[]">[in_dtAllHotels.AsEnumerable().Where(Function(r) Not String.IsNullOrWhiteSpace(r("Price").ToString) AndAlso Not String.IsNullOrWhiteSpace(r("Rating").ToString) AndAlso Not String.IsNullOrWhiteSpace(r("Reviews").ToString)).ToArray()]</InArgument>
       </Assign.Value>
     </Assign>
-    <If DisplayName="If fewer than 3 complete hotels" Condition="[arr_ValidRows.Length &lt; 3]" sap:VirtualizedContainerService.HintSize="451.2,336" sap2010:WorkflowViewState.IdRef="If_1">
+    <If sap2010:Annotation.AnnotationText="Stops the request if fewer than 3 hotels have complete data." Condition="[arr_ValidRows.Length &lt; 3]" DisplayName="If fewer than 3 complete hotels" sap:VirtualizedContainerService.HintSize="451.2,367.2" sap2010:WorkflowViewState.IdRef="If_1">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
       <If.Then>
         <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,173.6" sap2010:WorkflowViewState.IdRef="Sequence_2">
           <sap:WorkflowViewStateService.ViewState>
@@ -130,11 +136,11 @@
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <Throw Exception="[New BusinessRuleException(&quot;Request &quot; + in_RequestID + &quot;: fewer than 3 hotels with complete data&quot;)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_1" />
+          <Throw DisplayName="Throw fewer than 3 hotels" Exception="[New BusinessRuleException(&quot;Request &quot; + in_RequestID + &quot;: fewer than 3 hotels with complete data&quot;)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_1" />
         </Sequence>
       </If.Then>
     </If>
-    <Assign DisplayName="Build table of complete hotels" sap2010:Annotation.AnnotationText="Turns the kept rows back into a table so they can be sorted." sap2010:WorkflowViewState.IdRef="Assign_5">
+    <Assign sap2010:Annotation.AnnotationText="Turns the kept rows back into a table so they can be sorted." DisplayName="Build table of complete hotels" sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="Assign_5">
       <Assign.To>
         <OutArgument x:TypeArguments="sd:DataTable">[dtValid]</OutArgument>
       </Assign.To>
@@ -142,7 +148,7 @@
         <InArgument x:TypeArguments="sd:DataTable">[arr_ValidRows.CopyToDataTable()]</InArgument>
       </Assign.Value>
     </Assign>
-    <Switch x:TypeArguments="x:String" DisplayName="Switch" Expression="[in_Criteria.Trim.ToLower]" sap:VirtualizedContainerService.HintSize="451.2,803.2" sap2010:WorkflowViewState.IdRef="Switch`1_1">
+    <Switch x:TypeArguments="x:String" sap2010:Annotation.AnnotationText="Cheapest sorts by price. Quality sorts by score, then by number of reviews." DisplayName="Choose sort rule by criteria" Expression="[in_Criteria.Trim.ToLower]" sap:VirtualizedContainerService.HintSize="451.2,892" sap2010:WorkflowViewState.IdRef="Switch`1_1">
       <Switch.Default>
         <Sequence DisplayName="Default" sap:VirtualizedContainerService.HintSize="449.6,173.6" sap2010:WorkflowViewState.IdRef="Sequence_5">
           <sap:WorkflowViewStateService.ViewState>
@@ -150,48 +156,63 @@
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <Throw Exception="[New BusinessRuleException(&quot;Request &quot; + in_RequestID + &quot;: unknown criteria &quot; + in_Criteria)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_2" />
+          <Throw DisplayName="Throw unknown criteria" Exception="[New BusinessRuleException(&quot;Request &quot; + in_RequestID + &quot;: unknown criteria &quot; + in_Criteria)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_2" />
         </Sequence>
       </Switch.Default>
-      <Sequence x:Key="cheapest" DisplayName="Case" sap:VirtualizedContainerService.HintSize="449.6,225.6" sap2010:WorkflowViewState.IdRef="Sequence_4">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <Sequence x:Key="cheapest" DisplayName="Cheapest" sap:VirtualizedContainerService.HintSize="449.6,225.6" sap2010:WorkflowViewState.IdRef="Sequence_4">
         <sap:WorkflowViewStateService.ViewState>
           <scg:Dictionary x:TypeArguments="x:String, x:Object">
             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
           </scg:Dictionary>
         </sap:WorkflowViewStateService.ViewState>
-        <Assign sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="Assign_1">
+        <Assign DisplayName="Sort cheapest first " sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="Assign_1">
           <Assign.To>
             <OutArgument x:TypeArguments="sd:DataTable">[dtSorted]</OutArgument>
           </Assign.To>
           <Assign.Value>
-            <InArgument x:TypeArguments="sd:DataTable">[dtValid.AsEnumerable().OrderBy(Function(r) Double.Parse(r(&quot;Price&quot;).ToString, System.Globalization.CultureInfo.InvariantCulture)).CopyToDataTable()]</InArgument>
+            <InArgument x:TypeArguments="sd:DataTable">[dtValid.AsEnumerable().OrderBy(Function(r) Double.Parse(r("Price").ToString, System.Globalization.CultureInfo.InvariantCulture)).CopyToDataTable()]</InArgument>
           </Assign.Value>
         </Assign>
       </Sequence>
-      <Sequence x:Key="quality" DisplayName="Case" sap:VirtualizedContainerService.HintSize="449.6,225.6" sap2010:WorkflowViewState.IdRef="Sequence_6">
+      <Sequence x:Key="quality" DisplayName="Quality" sap:VirtualizedContainerService.HintSize="449.6,256.8" sap2010:WorkflowViewState.IdRef="Sequence_6">
         <sap:WorkflowViewStateService.ViewState>
           <scg:Dictionary x:TypeArguments="x:String, x:Object">
             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
           </scg:Dictionary>
         </sap:WorkflowViewStateService.ViewState>
-        <Assign sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="Assign_2">
+        <Assign sap2010:Annotation.AnnotationText="Sort best rated first " sap:VirtualizedContainerService.HintSize="416,196.8" sap2010:WorkflowViewState.IdRef="Assign_2">
           <Assign.To>
             <OutArgument x:TypeArguments="sd:DataTable">[dtSorted]</OutArgument>
           </Assign.To>
           <Assign.Value>
-            <InArgument x:TypeArguments="sd:DataTable">[dtValid.AsEnumerable().OrderByDescending(Function(r) Double.Parse(r(&quot;Rating&quot;).ToString, System.Globalization.CultureInfo.InvariantCulture)).ThenByDescending(Function(r) Double.Parse(r(&quot;Reviews&quot;).ToString, System.Globalization.CultureInfo.InvariantCulture)).CopyToDataTable()]</InArgument>
+            <InArgument x:TypeArguments="sd:DataTable">[dtValid.AsEnumerable().OrderByDescending(Function(r) Double.Parse(r("Rating").ToString, System.Globalization.CultureInfo.InvariantCulture)).ThenByDescending(Function(r) Double.Parse(r("Reviews").ToString, System.Globalization.CultureInfo.InvariantCulture)).CopyToDataTable()]</InArgument>
           </Assign.Value>
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
         </Assign>
       </Sequence>
     </Switch>
-    <Assign sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="Assign_3">
+    <Assign sap2010:Annotation.AnnotationText="Returns the top 3 hotels." DisplayName="Take first three hotels" sap:VirtualizedContainerService.HintSize="451.2,205.6" sap2010:WorkflowViewState.IdRef="Assign_3">
       <Assign.To>
         <OutArgument x:TypeArguments="sd:DataTable">[out_dtHotels]</OutArgument>
       </Assign.To>
       <Assign.Value>
         <InArgument x:TypeArguments="sd:DataTable">[dtSorted.AsEnumerable().Take(3).CopyToDataTable()]</InArgument>
       </Assign.Value>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
     </Assign>
-    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="451.2,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Request &quot; + in_RequestID + &quot;: 3 hotels selected by &quot; + in_Criteria]" />
+    <ui:LogMessage DisplayName="Log selected hotels" sap:VirtualizedContainerService.HintSize="451.2,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Request &quot; + in_RequestID + &quot;: 3 hotels selected by &quot; + in_Criteria]" />
   </Sequence>
 </Activity>
