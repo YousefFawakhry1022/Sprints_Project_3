@@ -126,7 +126,7 @@
       <x:Boolean x:Key="ShouldCollapseAll">True</x:Boolean>
     </scg:Dictionary>
   </sap:WorkflowViewStateService.ViewState>
-  <Sequence sap2010:Annotation.AnnotationText="Emails today's counts and the report to ReporterMail" DisplayName="SendReport" sap:VirtualizedContainerService.HintSize="967.6,499.2" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence sap2010:Annotation.AnnotationText="Emails today's counts and the report to ReporterMail" DisplayName="SendReport" sap:VirtualizedContainerService.HintSize="1006.8000000000001,499.2" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="str_Email" />
       <Variable x:TypeArguments="ss:SecureString" Name="sec_Password" />
@@ -137,14 +137,14 @@
         <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:GetRobotCredential TimeoutMS="{x:Null}" AssetName="[in_Config(&quot;OrchestratorAssetName&quot;).ToString]" CacheStrategy="None" DisplayName="Get Credential" FolderPath="[in_Config(&quot;OrchestratorFolderName&quot;).ToString]" sap:VirtualizedContainerService.HintSize="449.6,175.2" sap2010:WorkflowViewState.IdRef="GetRobotCredential_1" Password="[sec_Password]" Username="[str_Email]">
+    <ui:GetRobotCredential TimeoutMS="{x:Null}" AssetName="[in_Config(&quot;OrchestratorAssetName&quot;).ToString]" CacheStrategy="None" DisplayName="Get mail credential" FolderPath="[in_Config(&quot;OrchestratorFolderName&quot;).ToString]" sap:VirtualizedContainerService.HintSize="449.6,175.2" sap2010:WorkflowViewState.IdRef="GetRobotCredential_1" Password="[sec_Password]" Username="[str_Email]">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsPinned">True</x:Boolean>
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ui:GetRobotCredential>
-    <ui:SendMail Bcc="{x:Null}" Cc="{x:Null}" ContinueOnError="{x:Null}" MailMessage="{x:Null}" Name="{x:Null}" Password="{x:Null}" ReplyTo="{x:Null}" ResourceAttachmentList="{x:Null}" Result="{x:Null}" TimeoutMS="{x:Null}" UseOAuth="{x:Null}" Action="Forward" AttachmentInputMode="Existing" Body="[If(in_dt_Report.Rows.Count = 0, &quot;No finished requests today&quot;, String.Join(&quot; · &quot;, in_dt_Report.AsEnumerable().GroupBy(Function(r) r(&quot;Status&quot;).ToString).Select(Function(g) g.Count.ToString &amp; &quot; &quot; &amp; g.Key)))]" ConnectionMode="LegacyConfiguration" CreatedAfterSolutionSupport="True" DisplayName="Send SMTP Email" Email="[str_Email]" EnableSSL="True" From="[str_Email]" sap:VirtualizedContainerService.HintSize="449.6,269.6" sap2010:WorkflowViewState.IdRef="SendMail_1" IgnoreCRL="False" IsBodyHtml="False" Port="[CInt(in_Config(&quot;SMTP_PortNumber&quot;))]" ResourceAttachments="[{LocalResource.FromPath(in_Config(&quot;ReportPath&quot;).ToString)}]" SecureConnection="Auto" SecurePassword="[sec_Password]" Server="[in_Config(&quot;SMTPServer&quot;).ToString]" Subject="[&quot;Daily report &quot; &amp; DateTime.Now.ToString(&quot;dd-MM-yyyy&quot;)]" To="[in_Config(&quot;ReporterMail&quot;).ToString]" UseISConnection="False" UseRichTextEditor="True">
+    <ui:SendMail Bcc="{x:Null}" Cc="{x:Null}" ContinueOnError="{x:Null}" MailMessage="{x:Null}" Name="{x:Null}" Password="{x:Null}" ReplyTo="{x:Null}" ResourceAttachmentList="{x:Null}" Result="{x:Null}" TimeoutMS="{x:Null}" UseOAuth="{x:Null}" Action="Forward" AttachmentInputMode="Existing" Body="[If(in_dt_Report.Rows.Count = 0, &quot;No finished requests today&quot;, String.Join(&quot; · &quot;, in_dt_Report.AsEnumerable().GroupBy(Function(r) r(&quot;Status&quot;).ToString).Select(Function(g) g.Count.ToString &amp; &quot; &quot; &amp; g.Key)))]" ConnectionMode="LegacyConfiguration" CreatedAfterSolutionSupport="True" DisplayName="Email daily report" Email="[str_Email]" EnableSSL="True" From="[str_Email]" sap:VirtualizedContainerService.HintSize="449.6,269.6" sap2010:WorkflowViewState.IdRef="SendMail_1" IgnoreCRL="False" IsBodyHtml="False" Port="[CInt(in_Config(&quot;SMTP_PortNumber&quot;))]" ResourceAttachments="[{LocalResource.FromPath(in_Config(&quot;ReportPath&quot;).ToString)}]" SecureConnection="Auto" SecurePassword="[sec_Password]" Server="[in_Config(&quot;SMTPServer&quot;).ToString]" Subject="[&quot;Daily report &quot; &amp; DateTime.Now.ToString(&quot;dd-MM-yyyy&quot;)]" To="[in_Config(&quot;ReporterMail&quot;).ToString]" UseISConnection="False" UseRichTextEditor="True">
       <ui:SendMail.AttachmentsBackup>
         <usau:BackupSlot x:TypeArguments="umame:AttachmentInputMode" StoredValue="Existing">
           <usau:BackupSlot.BackupValues>

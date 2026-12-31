@@ -6,7 +6,7 @@
     "OrchestratorAssetName": "Credentials",
     "SMTPServer": "smtp.gmail.com",
     "SMTP_PortNumber": 587,
-    "ReporterMail": "ssara.amr567@gmail.com",
+    "ReporterMail": "salmakhaledas888@gmail.com",
      "ReportPath": "Output\\Report\\DailyReport.xlsx",
     "ReportTemplatePath": "Data\\ReportTemplate.xlsx"
     
