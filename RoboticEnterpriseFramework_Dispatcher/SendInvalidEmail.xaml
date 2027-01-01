@@ -1,6 +1,15 @@
 <Activity mc:Ignorable="sap sap2010" x:Class="SendInvalidEmail" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:umae="clr-namespace:UiPath.Mail.Activities.Enums;assembly=UiPath.Mail.Activities" xmlns:umame="clr-namespace:UiPath.MicrosoftOffice365.Activities.Mail.Enums;assembly=UiPath.Mail.Activities" xmlns:usau="clr-namespace:UiPath.Shared.Activities.Utils;assembly=UiPath.Mail.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
-    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+    <x:Property Name="in_Problems" Type="InArgument(scg:List(x:String))">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
     <x:Property Name="in_portNumber" Type="InArgument(x:Int32)">
       <x:Property.Attributes>
         <RequiredArgumentAttribute />
@@ -120,7 +129,7 @@
       <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence sap2010:Annotation.AnnotationText="Emails the traveller about an invalid request." DisplayName="SendInvalidEmail" sap:VirtualizedContainerService.HintSize="1006.8000000000001,848" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence sap2010:Annotation.AnnotationText="Emails the traveller about an invalid request." DisplayName="SendInvalidEmail" sap:VirtualizedContainerService.HintSize="1291,850" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="ss:SecureString" Name="secPassword" />
       <Variable x:TypeArguments="x:String" Name="strEmail" />
@@ -131,9 +140,9 @@
         <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:LogMessage DisplayName="Start Sending Email" sap:VirtualizedContainerService.HintSize="449.6,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[$&quot;Started Sending Email with Invalid Request {in_InvalidRequest(&quot;Request ID&quot;)}&quot;]" />
-    <ui:GetRobotCredential TimeoutMS="{x:Null}" AssetName="[in_Config(&quot;OrchestratorAssetName&quot;).ToString]" CacheStrategy="None" DisplayName="Retrieve Email Credential" FolderPath="[in_Config(&quot;OrchestratorFolderName&quot;).ToString]" sap:VirtualizedContainerService.HintSize="449.6,175.2" sap2010:WorkflowViewState.IdRef="GetRobotCredential_1" Password="[secPassword]" Username="[strEmail]" />
-    <ui:SendMail Bcc="{x:Null}" Cc="{x:Null}" ContinueOnError="{x:Null}" From="{x:Null}" MailMessage="{x:Null}" Name="{x:Null}" Password="{x:Null}" ReplyTo="{x:Null}" ResourceAttachmentList="{x:Null}" ResourceAttachments="{x:Null}" Result="{x:Null}" TimeoutMS="{x:Null}" UseOAuth="{x:Null}" Action="Forward" AttachmentInputMode="Existing" Body="[String.Join(&quot; | &quot;,in_InvalidRequest.ItemArray)]" ConnectionMode="LegacyConfiguration" CreatedAfterSolutionSupport="True" DisplayName="Send Email with Invalid Request" Email="[strEmail]" EnableSSL="True" sap:VirtualizedContainerService.HintSize="449.6,278.4" sap2010:WorkflowViewState.IdRef="SendMail_1" IgnoreCRL="False" IsBodyHtml="False" Port="[in_portNumber]" SecureConnection="Auto" SecurePassword="[secPassword]" Server="[in_Server]" Subject="[$&quot;Invalid Request {in_InvalidRequest(&quot;Request ID&quot;)}&quot;]" To="[in_InvalidRequest(&quot;Email&quot;).ToString]" UseISConnection="False" UseRichTextEditor="True">
+    <ui:LogMessage DisplayName="Start Sending Email" sap:VirtualizedContainerService.HintSize="450,175" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[$&quot;Started Sending Email with Invalid Request {in_InvalidRequest(&quot;Request ID&quot;)}&quot;]" />
+    <ui:GetRobotCredential TimeoutMS="{x:Null}" AssetName="[in_Config(&quot;OrchestratorAssetName&quot;).ToString]" CacheStrategy="None" DisplayName="Retrieve Email Credential" FolderPath="[in_Config(&quot;OrchestratorFolderName&quot;).ToString]" sap:VirtualizedContainerService.HintSize="450,176" sap2010:WorkflowViewState.IdRef="GetRobotCredential_2" Password="[secPassword]" Username="[strEmail]" />
+    <ui:SendMail Bcc="{x:Null}" Cc="{x:Null}" ContinueOnError="{x:Null}" From="{x:Null}" MailMessage="{x:Null}" Name="{x:Null}" Password="{x:Null}" ReplyTo="{x:Null}" ResourceAttachmentList="{x:Null}" ResourceAttachments="{x:Null}" Result="{x:Null}" TimeoutMS="{x:Null}" UseOAuth="{x:Null}" Action="Forward" AttachmentInputMode="Existing" Body="[&quot;Dear traveller,&quot; + Environment.NewLine + Environment.NewLine + &quot;Please fix the following in your request:&quot; + Environment.NewLine + &quot;- &quot; + String.Join(Environment.NewLine + &quot;- &quot;, in_Problems) + Environment.NewLine + Environment.NewLine + &quot;Delta Trading Travel Desk&quot;]" ConnectionMode="LegacyConfiguration" CreatedAfterSolutionSupport="True" DisplayName="Send Email with Invalid Request" Email="[strEmail]" EnableSSL="True" sap:VirtualizedContainerService.HintSize="450,279" sap2010:WorkflowViewState.IdRef="SendMail_2" IgnoreCRL="False" IsBodyHtml="False" Port="[in_portNumber]" SecureConnection="Auto" SecurePassword="[secPassword]" Server="[in_Server]" Subject="[$&quot;Request {in_InvalidRequest(&quot;Request ID&quot;)}: please fix&quot;]" To="[in_InvalidRequest(&quot;Email&quot;).ToString]" UseISConnection="False" UseRichTextEditor="True">
       <ui:SendMail.AttachmentsBackup>
         <usau:BackupSlot x:TypeArguments="umame:AttachmentInputMode" StoredValue="Existing">
           <usau:BackupSlot.BackupValues>
@@ -154,6 +163,6 @@
         <scg:List x:TypeArguments="InArgument(x:String)" Capacity="0" />
       </ui:SendMail.Files>
     </ui:SendMail>
-    <ui:LogMessage DisplayName="Successfully SentEmail" sap:VirtualizedContainerService.HintSize="449.6,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[$&quot;Sucessfuly Sent an Email with Invalid Request {in_InvalidRequest(&quot;Request ID&quot;)}&quot;]" />
+    <ui:LogMessage DisplayName="Successfully SentEmail" sap:VirtualizedContainerService.HintSize="450,166" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="[$&quot;Sucessfuly Sent an Email with Invalid Request {in_InvalidRequest(&quot;Request ID&quot;)}&quot;]" />
   </Sequence>
 </Activity>
