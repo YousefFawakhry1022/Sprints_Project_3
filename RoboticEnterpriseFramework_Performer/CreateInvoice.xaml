@@ -385,7 +385,7 @@
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <ui:LogMessage DisplayName="Give a Warning About the File Existance" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Warn" Message="[&quot;Invoice PDF File Already Exists&#xD;&#xA;Started Deleting the file.........&quot;]" />
+                  <ui:LogMessage DisplayName="Give a Warning About the File Existance" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Warn" Message="[&quot;Invoice PDF File Already Exists&#xA;Started Deleting the file.........&quot;]" />
                   <ui:DeleteFileX DisplayName="Remove Old PDF" sap:VirtualizedContainerService.HintSize="416,124" sap2010:WorkflowViewState.IdRef="DeleteFileX_1" Path="[pdfFilePath]" />
                   <ui:LogMessage DisplayName="Log the success of deleting the old PDF" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Info" Message="[&quot;Succesfully Deleted the old Invoice PDF file&quot;]" />
                 </Sequence>
@@ -412,7 +412,7 @@
                   </sap:WorkflowViewStateService.ViewState>
                   <uix:NWindowOperation DisplayName="Maximize Save As Window" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="616,246" sap2010:WorkflowViewState.IdRef="NWindowOperation_1" Operation="Maximize" ScopeIdentifier="dd57f97b-0510-45bf-a913-0e56b145c738" Version="V5">
                     <uix:NWindowOperation.Target>
-                      <uix:TargetAnchorable BrowserURL="wise.com/us/invoice-generator" ContentHash="CwXc19nD6kawsQNDswEnTQ" DesignTimeRectangle="0, 0, 960, 540" ElementType="Container" ElementVisibilityArgument="Interactive" Guid="36414d15-4dca-4462-8074-2e0767da2b77" InformativeScreenshot="997f897efd147e0d8994aa685eb6733f.jpg" Reference="fjhNRIC8ZkqXQlvvGbQHvA/dvS9NNjhVkaxwmAVcGDafw" ScopeSelectorArgument="&lt;wnd app='chrome.exe' title='Save As' /&gt;" SearchSteps="Selector" Version="V7" WaitForReadyArgument="Interactive" />
+                      <uix:TargetAnchorable BrowserURL="wise.com/us/invoice-generator" DesignTimeRectangle="0, 0, 1014, 621" ElementType="Container" Guid="0524f6f9-5f7b-4ccd-a52b-02ee65f54055" InformativeScreenshot="e8954edad5ade2eca490e196983f0f75.jpg" ScopeSelectorArgument="&lt;wnd app='chrome.exe' cls='#32770' title='Save As' /&gt;" SearchSteps="Selector" Version="V7" WaitForReadyArgument="Interactive" />
                     </uix:NWindowOperation.Target>
                   </uix:NWindowOperation>
                   <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'Directory'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="616,246" sap2010:WorkflowViewState.IdRef="NTypeInto_11" InteractionMode="HardwareEvents" ScopeIdentifier="dd57f97b-0510-45bf-a913-0e56b145c738" Text="[pdfFilePath]" Version="V5">
@@ -422,7 +422,7 @@
                   </uix:NTypeInto>
                   <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Save'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="616,185" sap2010:WorkflowViewState.IdRef="NClick_41" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="dd57f97b-0510-45bf-a913-0e56b145c738" Version="V5">
                     <uix:NClick.Target>
-                      <uix:TargetAnchorable BrowserURL="wise.com/us/invoice-generator" ContentHash="lONRX2XbsUmWRMybNWzHPg" DesignTimeRectangle="747, 489, 88, 26" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;wnd aaname='Save' /&gt;" Guid="58dd3517-3223-4856-a8f3-3c74a5e174bd" InformativeScreenshot="aad87a1efaf28eafdac7c1d78e00d078.jpg" Reference="fjhNRIC8ZkqXQlvvGbQHvA/t0MFFgS2pkK0ue3NLN1HVQ" ScopeSelectorArgument="&lt;wnd app='chrome.exe' cls='#32770' title='Save As' /&gt;" SearchSteps="Selector" Version="V7" WaitForReadyArgument="Interactive" />
+                      <uix:TargetAnchorable BrowserURL="wise.com/us/invoice-generator" ContentHash="ujeAOZ7Zz0605dKJG1I0rQ" DesignTimeRectangle="747, 489, 88, 26" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;wnd aaname='Save' /&gt;" Guid="58dd3517-3223-4856-a8f3-3c74a5e174bd" InformativeScreenshot="aad87a1efaf28eafdac7c1d78e00d078.jpg" Reference="fjhNRIC8ZkqXQlvvGbQHvA/t0MFFgS2pkK0ue3NLN1HVQ" ScopeSelectorArgument="&lt;wnd app='chrome.exe'  title='Save As' /&gt;" SearchSteps="Selector" Version="V7" WaitForReadyArgument="Interactive" />
                     </uix:NClick.Target>
                   </uix:NClick>
                 </Sequence>
@@ -438,7 +438,7 @@
                 </Sequence>
               </uix:NCheckState.IfNotExists>
               <uix:NCheckState.Target>
-                <uix:TargetAnchorable BrowserURL="wise.com/us/invoice-generator" ContentHash="CwXc19nD6kawsQNDswEnTQ" DesignTimeRectangle="0, 0, 960, 540" ElementType="Container" ElementVisibilityArgument="Interactive" Guid="36414d15-4dca-4462-8074-2e0767da2b77" InformativeScreenshot="997f897efd147e0d8994aa685eb6733f.jpg" Reference="fjhNRIC8ZkqXQlvvGbQHvA/dvS9NNjhVkaxwmAVcGDafw" ScopeSelectorArgument="&lt;wnd app='chrome.exe' title='Save As' /&gt;" SearchSteps="Selector" Version="V7" WaitForReadyArgument="Interactive" />
+                <uix:TargetAnchorable BrowserURL="wise.com/us/invoice-generator" ContentHash="oQtWVuZsbUuUoDS-FhaSqg" DesignTimeRectangle="1707, 981, 88, 26" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;wnd ctrlid='1' title='&amp;amp;Save' /&gt;" Guid="f9e8a948-aa66-4528-8c7d-59e0b3284fd8" InformativeScreenshot="490d16c9e92cacf3c45754ac379be849.jpg" Reference="fjhNRIC8ZkqXQlvvGbQHvA/dvS9NNjhVkaxwmAVcGDafw" ScopeSelectorArgument="&lt;wnd app='chrome.exe' cls='#32770' title='Save As' /&gt;" SearchSteps="Selector" Version="V7" WaitForReadyArgument="Interactive" />
               </uix:NCheckState.Target>
             </uix:NCheckState>
           </Sequence>
