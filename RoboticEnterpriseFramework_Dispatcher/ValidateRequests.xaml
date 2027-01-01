@@ -142,7 +142,11 @@
   </TextExpression.ReferencesForImplementation>
   <Sequence sap2010:Annotation.AnnotationText="Checks a request and separates valid from invalid ones." DisplayName="ValidateRequests" sap:VirtualizedContainerService.HintSize="1291,3762" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
-      <Variable x:TypeArguments="scg:List(x:String)" Name="list_problems" />
+      <Variable x:TypeArguments="scg:List(x:String)" Name="list_problems">
+        <Variable.Default>
+          <VisualBasicValue x:TypeArguments="scg:List(x:String)" ExpressionText="New List(Of String)" />
+        </Variable.Default>
+      </Variable>
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -241,7 +245,7 @@
               </Sequence>
             </If.Then>
           </If>
-          <If Condition="[( in_TransactionItem(&quot;Check-in&quot;) IsNot Nothing AndAlso  in_TransactionItem(&quot;Check-out&quot;) IsNot Nothing)]" DisplayName="Check if Check-in or Check-out is Empty" sap:VirtualizedContainerService.HintSize="488,669" sap2010:WorkflowViewState.IdRef="If_8">
+          <If Condition="[Not String.IsNullOrEmpty(in_TransactionItem(&quot;Check-in&quot;).ToString()) AndAlso Not String.IsNullOrEmpty(in_TransactionItem(&quot;Check-out&quot;).ToString())]" DisplayName="Check if Check-in or Check-out is Empty" sap:VirtualizedContainerService.HintSize="488,669" sap2010:WorkflowViewState.IdRef="If_8">
             <If.Then>
               <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="486,473" sap2010:WorkflowViewState.IdRef="Sequence_16">
                 <sap:WorkflowViewStateService.ViewState>
