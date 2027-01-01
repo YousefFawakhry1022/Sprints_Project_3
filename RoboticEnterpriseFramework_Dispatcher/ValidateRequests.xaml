@@ -142,11 +142,7 @@
   </TextExpression.ReferencesForImplementation>
   <Sequence sap2010:Annotation.AnnotationText="Checks a request and separates valid from invalid ones." DisplayName="ValidateRequests" sap:VirtualizedContainerService.HintSize="1291,3762" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
-      <Variable x:TypeArguments="scg:List(x:String)" Name="list_problems">
-        <Variable.Default>
-          <VisualBasicValue x:TypeArguments="scg:List(x:String)" ExpressionText="New List(Of String)" />
-        </Variable.Default>
-      </Variable>
+      <Variable x:TypeArguments="scg:List(x:String)" Default="[New List(Of String)]" Name="list_problems" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -215,7 +211,7 @@
               </Sequence>
             </If.Else>
           </If>
-          <If Condition="[Not in_TransactionItem(&quot;Age&quot;) is Nothing]" DisplayName="Check First if Age Column is Empty" sap:VirtualizedContainerService.HintSize="488,603" sap2010:WorkflowViewState.IdRef="If_6">
+          <If Condition="[Not String.IsNullOrEmpty(in_TransactionItem(&quot;Age&quot;).ToString())]" DisplayName="Check First if Age Column is Empty" sap:VirtualizedContainerService.HintSize="488,603" sap2010:WorkflowViewState.IdRef="If_6">
             <If.Then>
               <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="486,440" sap2010:WorkflowViewState.IdRef="Sequence_13">
                 <sap:WorkflowViewStateService.ViewState>
